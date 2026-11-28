@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="vi" class="nojs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OwnLight · Design Handbook</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Cinzel+Decorative:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a storybook grimoire that reads like a well-edited textbook — enchanted, but clear, calm and easy to scan.
+   IDEA: the reader's own "Training Design" cover opens by day; the sky turns to night and the handbook becomes a spellbook whose chapters are mapped, branched and flowed like constellations.
+   PICTURE: the slide-1 cover, then a glowing open book; every diagram (mind map, tree, flowchart, tables) is drawn in fine gold lines on midnight.
+   COLOUR and TYPE: midnight #171B69, royal #292D91, lavender #7770C5, periwinkle #A6A0DC, champagne #F6D889, ivory #F5E9D0; Cormorant Garamond (titles), Great Vibes (accents only), Be Vietnam Pro (reading).
+   LAYOUT: one idea per block, short paragraphs, generous section rhythm; diagrams only where relationships matter; mobile collapses to one readable column. */
+:root{color-scheme:dark;--mid:#171B69;--roy:#292D91;--lav:#7770C5;--peri:#A6A0DC;--gold:#F6D889;--ivory:#F5E9D0;--ink:#1d1f5c;--soft:#d6d2f2;--dim:#aaa5d8;--line:#f6d88938;--hair:#a6a0dc2e}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px;overflow-x:hidden}
+body{margin:0;color:var(--soft);font:300 17px/1.75 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;background:linear-gradient(180deg,#171B69 0,#1e2280 25%,#171B69 50%,#232789 75%,#11145a 100%)}
+h1,h2,h3,h4{margin:0;font-weight:600;line-height:1.15;text-wrap:balance;color:var(--ivory)}
+p{margin:0 0 .9em}
+strong,b{font-weight:600;color:var(--ivory)}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.script{font-family:"Great Vibes",cursive;font-weight:400;color:var(--gold)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 max(5vw,20px);position:relative}
+.narrow{max-width:760px}
+.sky{position:fixed;inset:0;z-index:-1;pointer-events:none}.sky canvas{width:100%;height:100%;display:block}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes float{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-12px) rotate(calc(var(--r,0deg) + 2deg))}}
+@keyframes glide{0%,100%{transform:translate(0,0) rotate(-4deg)}50%{transform:translate(16px,-14px) rotate(2deg)}}
+@keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity 1s ease,transform 1s ease}.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}}
+.ico{width:21px;height:21px;stroke:currentColor;fill:none;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+
+/* ---------- cover ---------- */
+.cover{background:linear-gradient(180deg,#a9d9f7,#b6cff0);line-height:0}
+.cover img{display:block;width:100%;max-width:1600px;height:auto;aspect-ratio:1153/648;margin:0 auto}
+.dusk{position:relative;height:clamp(200px,24vw,300px);background:linear-gradient(180deg,#b6cff0 0,#8f9fe0 22%,#5a5fc0 48%,#292D91 76%,#171B69 100%);display:flex;align-items:flex-end;justify-content:center;overflow:hidden}
+.dusk .st{position:absolute;inset:0}
+.cnav{position:relative;display:flex;gap:clamp(4px,2.4vw,30px);flex-wrap:wrap;justify-content:center;padding:0 10px 22px}
+.cnav a{display:flex;align-items:center;gap:8px;text-decoration:none;font-size:14px;letter-spacing:.04em;color:var(--ivory);min-height:44px;padding:0 6px;position:relative}
+.cnav a::after{content:"";position:absolute;left:50%;right:50%;bottom:6px;height:1px;background:var(--gold);transition:left .35s,right .35s}
+.cnav a:hover{color:var(--gold)}.cnav a:hover::after{left:6px;right:6px}
+@media(max-width:640px){.cnav span{display:none}}
+.snav{position:fixed;top:14px;left:50%;transform:translate(-50%,-90px);z-index:50;display:flex;gap:2px;padding:4px 10px;background:#141760eb;border:1px solid var(--line);border-radius:40px;transition:transform .5s}
+.snav.on{transform:translate(-50%,0)}
+.snav a{display:flex;align-items:center;gap:6px;text-decoration:none;color:var(--dim);font-size:13.5px;padding:0 10px;min-height:44px}
+.snav a:hover,.snav a.cur{color:var(--gold)}
+@media(max-width:700px){.snav span{display:none}.snav a{padding:0 9px}}
+
+/* ---------- prologue with book ---------- */
+.prologue{position:relative;padding:clamp(40px,6vw,80px) 0 clamp(60px,8vw,110px);text-align:center}
+.bookart{position:relative;width:min(680px,94vw);margin:0 auto}
+.bookart svg{width:100%;height:auto;display:block;overflow:visible}
+.beam{animation:pulse 5s ease-in-out infinite}
+.card{position:absolute;width:clamp(64px,8vw,104px);animation:float 8s ease-in-out infinite}
+.card svg{width:100%;height:auto;display:block;filter:drop-shadow(0 12px 20px #05061f99)}
+.dove{position:absolute;animation:glide 9s ease-in-out infinite;filter:drop-shadow(0 0 16px #f6d88955)}
+.quote{font:italic 500 clamp(30px,4.4vw,54px)/1.12 "Cormorant Garamond",serif;color:var(--ivory);margin-top:24px}
+.quote span{display:block;font:400 1.15em "Great Vibes",cursive;color:var(--gold);font-style:normal;text-shadow:0 0 20px #f6d88966}
+.letter{max-width:640px;margin:40px auto 0;text-align:left}
+.letter p{font-size:17.5px}
+.letter .sg{font:400 30px "Great Vibes",cursive;color:var(--gold);text-align:right;margin-top:10px}
+
+
+.stage{position:relative;min-height:max(760px,min(100vh,940px));overflow:hidden}
+.stage .layer{position:absolute;inset:0;pointer-events:none;-webkit-mask-image:linear-gradient(180deg,#000 80%,transparent);mask-image:linear-gradient(180deg,#000 80%,transparent)}
+.ribbon{position:absolute;inset:auto 0 22% 0!important;height:44%;animation:sway 10s ease-in-out infinite}
+.ribbon svg{width:100%;height:100%}
+@keyframes sway{0%,100%{transform:translateY(0) skewY(0)}50%{transform:translateY(10px) skewY(-1.5deg)}}
+.ttl{position:relative;z-index:4;text-align:center;padding:clamp(90px,12vh,120px) 16px 0}
+.ttl .pre{display:block;font-size:clamp(34px,4.2vw,56px);transform:translateX(-14%) rotate(-5deg);text-shadow:0 0 18px #f6d88966;line-height:1}
+.ttl .name{font-family:"Cinzel Decorative","Cormorant Garamond",serif;font-weight:700;font-size:clamp(52px,9vw,132px);line-height:1;letter-spacing:.01em;background:linear-gradient(180deg,#fff7e2 10%,var(--ivory) 45%,var(--gold) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 22px #f6d88933);margin-top:4px}
+.ttl .role{margin-top:12px;font-size:15px;letter-spacing:.14em;color:var(--soft)}
+.stage .card{z-index:2;width:clamp(80px,9vw,128px)}
+.stage .dove{z-index:4}
+.sbook{position:absolute;left:50%;bottom:24px;width:min(760px,96vw);transform:translateX(-50%);z-index:3}
+.sbook svg{width:100%;height:auto;display:block;overflow:visible}
+.letter .sg{display:flex;flex-direction:column;align-items:flex-end;font-size:38px;line-height:1.1}
+.letter .sg small{font:400 14px/1.5 "Be Vietnam Pro",sans-serif;color:var(--dim);letter-spacing:.04em;margin-top:4px;text-align:right}
+@media(max-width:720px){.stage .c3,.stage .c4{display:none}.ttl .pre{transform:rotate(-5deg)}.stage{min-height:640px}}
+/* ---------- section heads ---------- */
+.ch{position:relative;padding:clamp(80px,10vw,140px) 0;overflow-x:clip}
+.ch+.ch{border-top:1px solid transparent;background-image:linear-gradient(90deg,transparent,#f6d88930,transparent);background-size:60% 1px;background-repeat:no-repeat;background-position:center top}
+.head{margin-bottom:clamp(36px,5vw,64px);max-width:760px}
+.head .kick{display:flex;align-items:center;gap:12px;font:600 14px "Cormorant Garamond",serif;letter-spacing:.22em;color:var(--gold)}
+.head .kick::after{content:"";height:1px;width:60px;background:linear-gradient(90deg,var(--gold),transparent)}
+.head h2{font:600 clamp(38px,5.4vw,66px)/1.05 "Cormorant Garamond",serif;margin-top:10px}
+.head .en{font-size:clamp(26px,3vw,36px);display:block;margin-top:2px}
+.head .lead{font-size:18.5px;color:var(--soft);margin-top:16px;max-width:60ch}
+.head.c{text-align:center;margin-inline:auto}.head.c .kick{justify-content:center}.head.c .kick::before{content:"";height:1px;width:60px;background:linear-gradient(270deg,var(--gold),transparent)}.head.c .lead{margin-inline:auto}
+h3.sub{font:600 clamp(26px,2.8vw,34px)/1.15 "Cormorant Garamond",serif;margin-bottom:6px}
+.subk{font-size:14px;color:var(--gold);letter-spacing:.06em;margin-bottom:4px;display:block}
+.blk{margin-top:clamp(64px,8vw,110px)}
+.recap{margin-top:clamp(48px,6vw,72px);display:flex;gap:16px;align-items:flex-start;max-width:760px;padding:18px 0 0;border-top:1px solid var(--line)}
+.recap svg{flex:none;width:26px;height:26px;margin-top:2px}
+.recap p{margin:0;font:italic 500 21px/1.45 "Cormorant Garamond",serif;color:var(--ivory)}
+.recap.c{margin-inline:auto}
+ul.dots{list-style:none;padding:0;margin:0}
+ul.dots li{position:relative;padding:5px 0 5px 22px}
+ul.dots li::before{content:"";position:absolute;left:4px;top:15px;width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
+.muted{color:var(--dim);font-size:15px}
+
+/* ---------- mind map ---------- */
+.mm{position:relative;height:640px;margin-top:20px}
+.mm svg.lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.mm .core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:200px;height:200px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle,#3a3fa8 0,#292D91 55%,#1e2280 100%);box-shadow:0 0 0 1px #f6d88980,0 0 0 10px #f6d88912,0 0 60px #f6d88933}
+.mm .core b{display:block;font:600 26px/1.05 "Cormorant Garamond",serif}
+.mm .core span{font-size:28px}
+.mm ol{list-style:none;margin:0;padding:0}
+.mm li{position:absolute;transform:translate(-50%,-50%);width:200px;text-align:center}
+.mm li a{display:block;text-decoration:none;padding:8px 6px;border-radius:10px;transition:background .3s}
+.mm li a:hover,.mm li a:focus-visible{background:#f6d8890f}
+.mm li i{font:600 14px "Cormorant Garamond",serif;font-style:normal;letter-spacing:.16em;color:var(--gold);display:block}
+.mm li b{display:block;font:600 21px/1.15 "Cormorant Garamond",serif;color:var(--ivory)}
+.mm li small{display:block;font-size:13px;color:var(--dim);line-height:1.45;margin-top:4px}
+@media(max-width:900px){.mm{height:auto}.mm svg.lines,.mm .core{display:none}.mm ol{border-left:1px solid var(--line);margin-left:10px}.mm li{position:relative;transform:none;width:auto;left:auto!important;top:auto!important;text-align:left;padding-left:24px}.mm li::before{content:"";position:absolute;left:-5px;top:22px;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}.mm li a{padding:8px 0}.mmroot{display:block!important}}
+.mmroot{display:none;font:600 22px "Cormorant Garamond",serif;color:var(--ivory);margin-bottom:10px}
+
+/* ---------- I tree ---------- */
+.tree{position:relative;margin-top:10px}
+.tree .root{width:max-content;max-width:100%;margin:0 auto;text-align:center;padding:14px 26px;border:1px solid var(--line);border-radius:40px;font:600 22px "Cormorant Garamond",serif;color:var(--ivory);background:#292d9166}
+.tree .stem{width:1px;height:36px;background:var(--gold);margin:0 auto;opacity:.6}
+.tree .kids{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;position:relative;padding-top:36px}
+.tree .kids::before{content:"";position:absolute;top:0;left:12.5%;right:12.5%;height:1px;background:var(--gold);opacity:.6}
+.tree .kid{position:relative;text-align:center}
+.tree .kid::before{content:"";position:absolute;top:-36px;left:50%;width:1px;height:36px;background:var(--gold);opacity:.6}
+.tree .kid svg{width:58px;height:58px;display:block;margin:0 auto 12px;filter:drop-shadow(0 0 12px #f6d88955)}
+.tree .kid h4{font:600 21px/1.2 "Cormorant Garamond",serif;color:var(--gold);margin-bottom:6px}
+.tree .kid p{font-size:15px;color:var(--dim);margin:0}
+@media(max-width:860px){.tree .kids{grid-template-columns:minmax(0,1fr);padding:0 0 0 26px;border-left:1px solid #f6d88999;margin-left:50%;}.tree .kids::before{display:none}.tree .kid{text-align:left;padding:14px 0}.tree .kid::before{top:38px;left:-26px;width:20px;height:1px}.tree .kid svg{margin:0 0 8px}.tree{display:flex;flex-direction:column}.tree .kids{margin-left:20px}.tree .root{margin:0}.tree .stem{margin:0 0 0 20px}}
+.groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px)}
+.groups h4{font:600 22px "Cormorant Garamond",serif;color:var(--ivory);padding-bottom:8px;margin-bottom:6px;border-bottom:1px solid var(--line)}
+.groups h4 small{display:block;font:400 13px "Be Vietnam Pro",sans-serif;color:var(--gold);letter-spacing:.06em}
+@media(max-width:860px){.groups{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- II tarot ---------- */
+.deck{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.4vw,30px);perspective:1400px}
+.deck .slot:nth-child(even){transform:translateY(28px)}
+.tarot{position:relative;width:100%;aspect-ratio:5/8.2;border:0;background:none;padding:0;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.2,.7,.2,1);text-align:center}
+.tarot.flip{transform:rotateY(180deg)}
+.tarot .f,.tarot .b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:12px;overflow:hidden}
+.tarot .f{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:22px 14px;background:radial-gradient(120% 70% at 50% 0%,#3a3fa8 0,#292D91 40%,#171B69 100%);box-shadow:0 24px 50px -20px #05061f,inset 0 0 0 1px #f6d88966,inset 0 0 0 7px #171b69,inset 0 0 0 8px #f6d88999}
+.tarot .b{transform:rotateY(180deg);background:linear-gradient(180deg,#f8efdb,#efe0bf);color:var(--ink);padding:22px 18px;text-align:left;box-shadow:0 24px 50px -20px #05061f,inset 0 0 0 1px #c9a54a,inset 0 0 0 6px #f5e9d0,inset 0 0 0 7px #c9a54a;overflow:auto}
+.tarot .rn{font:600 15px "Cormorant Garamond",serif;color:var(--gold);letter-spacing:.2em}
+.tarot .f svg{width:60%;height:auto;filter:drop-shadow(0 0 16px #f6d88977)}
+.tarot .t{font:600 clamp(20px,1.9vw,25px)/1.1 "Cormorant Garamond",serif;color:var(--ivory)}
+.tarot .d{font-size:13.5px;color:var(--dim);margin-top:6px;line-height:1.4}
+.tarot .hint{font-size:12.5px;color:var(--gold);margin-top:10px;opacity:.8}
+.tarot .b h4{font:600 21px "Cormorant Garamond",serif;color:var(--roy);margin-bottom:6px}
+.tarot .b ul{margin:0;padding:0;list-style:none}
+.tarot .b li{font-size:14px;padding:6px 0;border-bottom:1px dashed #1d1f5c2e;font-weight:400;line-height:1.35}
+.slot:hover .tarot:not(.flip){transform:translateY(-8px)}
+@media(max-width:900px){.deck{grid-template-columns:repeat(2,minmax(0,1fr))}.deck .slot:nth-child(even){transform:none}}
+@media(max-width:440px){.deck{grid-template-columns:minmax(0,1fr);max-width:290px;margin:0 auto}}
+/* octagram */
+.oct{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(30px,5vw,70px);align-items:center}
+.ring{position:relative;aspect-ratio:1;max-width:600px;width:100%;margin:0 auto}
+.ring svg{position:absolute;inset:0;width:100%;height:100%}
+.ring .q{position:absolute;width:31%;transform:translate(-50%,-50%);text-align:center;font-size:13.5px;line-height:1.4;color:var(--dim)}
+.ring .q b{display:block;font:600 19px "Cormorant Garamond",serif;color:var(--gold)}
+@media(max-width:860px){.oct{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.ring{aspect-ratio:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}.ring svg{display:none}.ring .q{position:static;transform:none;width:auto;text-align:left}}
+/* research flow */
+.rflow{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr) 40px minmax(0,1fr);align-items:start}
+.rflow .arrow{align-self:center;height:1px;background:var(--gold);position:relative;opacity:.7;margin-top:-40px}
+.rflow .arrow::after{content:"";position:absolute;right:0;top:-4px;border:4px solid transparent;border-left:7px solid var(--gold);border-right:0}
+.rflow h4{font:600 23px "Cormorant Garamond",serif;margin-bottom:6px}
+.rflow h4 small{display:block;font:400 13px "Be Vietnam Pro",sans-serif;color:var(--gold);letter-spacing:.06em}
+.rflow ul.dots li{font-size:15.5px}
+.plat{list-style:none;padding:0;margin:0}.plat li{padding:6px 0;border-bottom:1px solid var(--hair);font-size:15px}.plat b{color:var(--gold);font-weight:500}
+@media(max-width:860px){.rflow{grid-template-columns:minmax(0,1fr)}.rflow .arrow{width:1px;height:32px;margin:12px 0 12px 10px;justify-self:start}.rflow .arrow::after{right:-4px;top:auto;bottom:0;border:4px solid transparent;border-top:7px solid var(--gold);border-bottom:0}}
+.bigq{font:italic 500 clamp(28px,3.6vw,44px)/1.15 "Cormorant Garamond",serif;color:var(--ivory);max-width:24ch;margin-bottom:34px}
+.bigq em{font:400 1.2em "Great Vibes",cursive;color:var(--gold);font-style:normal}
+
+/* ---------- III library ---------- */
+.tome{position:relative;max-width:1120px;margin:30px auto 190px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);color:var(--ink);filter:drop-shadow(0 40px 60px #05061fcc)}
+.tome::before{content:"";position:absolute;inset:-14px -16px -18px;background:linear-gradient(180deg,#2b2f96,#1a1d6e);border-radius:10px;z-index:-2;box-shadow:inset 0 0 0 2px #f6d88955}
+.page{padding:clamp(28px,4vw,54px) clamp(22px,3.4vw,48px) clamp(40px,4vw,56px);min-height:600px;position:relative;font-size:15.5px;line-height:1.7}
+.page.l{border-radius:6px 0 0 6px;background:linear-gradient(270deg,#e2cfa6 0,#efe0bf 4%,#f7eedb 30%,#f5e9d0)}
+.page.r{border-radius:0 6px 6px 0;background:linear-gradient(90deg,#e2cfa6 0,#efe0bf 4%,#f7eedb 30%,#f5e9d0)}
+.page h3{font:600 clamp(34px,3.4vw,44px)/1.05 "Cormorant Garamond",serif;color:var(--ink)}
+.page .eng{font:400 28px "Great Vibes",cursive;color:#9a7618;display:block;margin-bottom:-4px}
+.page p,.page li{color:#33366f;font-weight:400}
+.page b,.page strong{color:var(--ink);font-weight:600}
+.page h4{font:600 20px "Cormorant Garamond",serif;color:#7a5c16;margin:22px 0 6px;padding-bottom:4px;border-bottom:1px solid #c9a54a55}
+.page h4:first-child{margin-top:0}
+.page ul{list-style:none;padding:0;margin:0}.page li{position:relative;padding:4px 0 4px 20px}.page li::before{content:"✦";position:absolute;left:0;top:5px;font-size:10px;color:#b08a2a}
+.page .intro{font-size:16.5px;color:#2b2e66}
+.page .folio{position:absolute;bottom:16px;font:500 15px "Cormorant Garamond",serif;color:#8a7a55}
+.page.l .folio{left:28px}.page.r .folio{right:28px}
+.page .note{margin-top:16px;padding-left:14px;border-left:2px solid #c9a54a;font-style:italic;color:#4a4c7e}
+.ptab{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:4px}
+.ptab th{text-align:left;font:600 15px "Cormorant Garamond",serif;color:#7a5c16;padding:6px 8px;border-bottom:1px solid #c9a54a88}
+.ptab td{padding:8px;border-bottom:1px solid #1d1f5c1a;vertical-align:top;color:#33366f}
+.ptab td:first-child{font-weight:600;color:var(--ink);white-space:nowrap}
+.ptab .aa{font-size:28px;line-height:1;color:var(--ink);width:56px}
+.ptab .sw{display:flex;height:16px;width:96px;border-radius:8px;overflow:hidden}.ptab .sw i{flex:1}
+.marks{position:absolute;bottom:-150px;right:6%;display:flex;gap:6px;z-index:-1;align-items:flex-start}
+.marks button{width:42px;height:160px;border:0;padding:0 0 26px;color:#fff;font:500 12px/1.15 "Be Vietnam Pro",sans-serif;clip-path:polygon(0 0,100% 0,100% 100%,50% 86%,0 100%);transition:height .3s;writing-mode:vertical-rl;display:flex;align-items:center;justify-content:flex-end}
+.marks button[aria-selected=true]{height:192px}.marks button:hover{height:176px}
+.marks button:nth-child(1){background:#7770C5}.marks button:nth-child(2){background:#292D91}.marks button:nth-child(3){background:#b8902e}.marks button:nth-child(4){background:#5a55b0}.marks button:nth-child(5){background:#8f88d6}.marks button:nth-child(6){background:#1f2380}.marks button:nth-child(7){background:#c49a3a}
+.wf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.wf figure{margin:0;font-size:12px;text-align:center;color:#33366f;line-height:1.3}.wf svg{width:100%;height:auto;display:block;margin-bottom:4px}
+.poster{position:relative;aspect-ratio:4/5;max-width:250px;background:radial-gradient(80% 60% at 50% 30%,#3a3fa8,#171B69);color:var(--ivory);padding:20px;display:flex;flex-direction:column;justify-content:flex-end;border-radius:4px;overflow:hidden}
+.poster .m{position:absolute;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--ink);font:600 12px/24px "Be Vietnam Pro",sans-serif;text-align:center}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.trio div{aspect-ratio:4/5;background:#292D91;color:var(--ivory);padding:10px;display:flex;flex-direction:column;justify-content:space-between;border-radius:60px 60px 4px 4px;text-align:center}
+.trio b{font:600 15px/1.05 "Cormorant Garamond",serif;margin-top:22px;color:var(--ivory)}.trio em{font:400 20px "Great Vibes",cursive;color:var(--gold);font-style:normal}
+.pairs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;text-align:center;font-size:13px}
+.pairs .bx{aspect-ratio:1;display:flex;align-items:center;justify-content:center;gap:4px;background:#fbf5e8;box-shadow:inset 0 0 0 1px #c9a54a}
+@media(max-width:860px){.tome{grid-template-columns:minmax(0,1fr);margin-bottom:40px}.page.l,.page.r{border-radius:6px;min-height:0}.page.r{border-top:1px dashed #c9a54a66}.marks{position:static;z-index:1;margin:0 0 18px;justify-content:center;flex-wrap:wrap;grid-column:1}.marks button{height:auto;width:auto;writing-mode:horizontal-tb;padding:10px 14px 16px;clip-path:polygon(0 0,100% 0,100% 100%,50% 84%,0 100%);min-height:44px}.marks button[aria-selected=true]{height:auto;outline:2px solid var(--gold)}.marks button:hover{height:auto}}
+
+/* ---------- IV tools comparison ---------- */
+.tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:auto auto auto auto;gap:0 clamp(16px,2.6vw,36px)}
+.tool{grid-row:span 4;display:grid;grid-template-rows:subgrid;border:1px solid var(--line);border-bottom:0;border-radius:999px 999px 0 0;padding:0 24px 24px;background:linear-gradient(180deg,#292d9166,#171b6900 85%)}
+.tool .hd{text-align:center;padding:clamp(54px,6vw,80px) 0 18px}
+.tool .hd svg{width:42px;height:42px;display:block;margin:0 auto 8px}
+.tool .hd h3{font:600 30px "Cormorant Garamond",serif;color:var(--gold)}
+.tool .cell{padding:16px 0;border-top:1px solid var(--hair)}
+.tool .lab{display:block;font-size:12.5px;letter-spacing:.1em;color:var(--peri);margin-bottom:6px}
+.tool .fn{display:flex;flex-wrap:wrap;gap:6px}
+.tool .fn span{font-size:13.5px;padding:2px 10px;border:1px solid var(--hair);border-radius:20px;color:var(--soft)}
+.tool ul.dots li{font-size:15px}
+@media(max-width:900px){.tools{grid-template-columns:minmax(0,1fr);gap:28px}.tool{grid-row:auto;display:block}}
+.shelf{margin-top:clamp(70px,9vw,110px)}
+.shelf .bk{display:flex;align-items:flex-end;justify-content:center;gap:6px;flex-wrap:wrap;border-bottom:2px solid #f6d88966}
+.shelf a{position:relative;display:flex;flex-direction:column;justify-content:space-between;width:clamp(130px,14vw,170px);padding:18px 14px 14px;text-decoration:none;border-radius:4px 4px 0 0;transition:transform .4s}
+.shelf a:hover,.shelf a:focus-visible{transform:translateY(-10px)}
+.shelf a b{font:600 21px "Cormorant Garamond",serif;color:var(--gold)}
+.shelf a span{font-size:13.5px;color:var(--soft);line-height:1.45;margin-top:10px}
+.shelf a i{font-style:normal;color:var(--gold);margin-top:10px;font-size:13px}
+
+/* ---------- V flowchart ---------- */
+.flow{position:relative;margin-top:20px;padding-top:70px}
+.flow svg.fl{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.flow ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;position:relative}
+.flow .node{display:flex;flex-direction:column;align-items:center;gap:10px;background:none;border:0;padding:0;width:100%;text-align:center}
+.flow .node .o{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font:600 22px "Cormorant Garamond",serif;color:var(--ivory);background:#292D91;box-shadow:0 0 0 1px #f6d88999,0 0 20px #7770c566;transition:all .4s}
+.flow .node .nm{font-size:14px;line-height:1.35;color:var(--dim);max-width:130px}
+.flow .node[aria-selected=true] .o{background:radial-gradient(circle,#fff8dc,#F6D889);color:var(--ink);box-shadow:0 0 0 6px #f6d88926,0 0 34px 8px #f6d88966}
+.flow .node[aria-selected=true] .nm{color:var(--gold);font-weight:500}
+.flow .loopl{position:absolute;top:0;font:italic 500 17px "Cormorant Garamond",serif;color:var(--gold);transform:translateX(-50%);white-space:nowrap}
+.flow .branch{position:absolute;font-size:13.5px;color:var(--dim);line-height:1.4;width:170px}
+.flow .branch b{color:var(--gold);font-weight:500}
+.panel{margin-top:110px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);padding-top:36px;border-top:1px solid var(--line)}
+.panel .tt span{font:600 14px "Cormorant Garamond",serif;letter-spacing:.2em;color:var(--gold)}
+.panel .tt h3{font:600 clamp(34px,3.6vw,46px)/1.05 "Cormorant Garamond",serif;margin:6px 0}
+.panel .tt em{font:400 28px "Great Vibes",cursive;color:var(--gold);font-style:normal}
+.panel .nv{display:flex;gap:20px;margin-top:20px}
+.panel .nv button{background:none;border:0;border-bottom:1px solid var(--gold);color:var(--gold);min-height:44px;padding:0 2px;font-size:14.5px}
+.panel .nv button:disabled{opacity:.3;cursor:default}
+.panel .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+.panel h4{font:600 20px "Cormorant Garamond",serif;color:var(--ivory);margin-bottom:6px}
+.panel .warn{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;padding:14px 18px;background:#f6d8890d;border-left:2px solid var(--gold);border-radius:0 8px 8px 0;font-size:15.5px}
+.panel .warn svg{flex:none;width:20px;height:20px;margin-top:3px}
+.panel ul.dots li{font-size:15.5px}
+@media(max-width:900px){.flow{padding-top:0}.flow svg.fl,.flow .loopl,.flow .branch{display:none}.flow ol{grid-template-columns:minmax(0,1fr);gap:0;border-left:1px dashed #f6d88980;margin-left:26px}.flow .node{flex-direction:row;text-align:left;margin-left:-26px;padding:8px 0;min-height:60px}.flow .node .nm{max-width:none;font-size:15.5px}.panel{grid-template-columns:minmax(0,1fr);margin-top:30px}.panel .cols{grid-template-columns:minmax(0,1fr)}.mobnote{display:block!important}}
+.mobnote{display:none;font-size:14.5px;color:var(--dim);margin:14px 0 0;padding-left:14px;border-left:2px solid var(--gold)}
+
+/* ---------- VI files ---------- */
+.formula{display:flex;align-items:flex-start;justify-content:center;flex-wrap:wrap;gap:10px 6px;margin:6px 0 10px}
+.formula .p{text-align:center}
+.formula .p span{display:block;padding:12px 20px;border:1px solid var(--gold);border-radius:40px;font:600 clamp(18px,2vw,24px) "Cormorant Garamond",serif;color:var(--ivory);background:#292d9180}
+.formula .p small{display:block;font-size:13px;color:var(--dim);margin-top:8px;max-width:160px;line-height:1.4;margin-inline:auto}
+.formula .u{font:600 32px/48px "Cormorant Garamond",serif;color:var(--gold)}
+.gen{max-width:820px;margin:34px auto 0;text-align:center}
+.inc{font:500 clamp(22px,2.6vw,30px)/1.8 "Cormorant Garamond",serif;color:var(--ivory)}
+.inc input{font:inherit;font-style:italic;color:var(--gold);background:transparent;border:0;border-bottom:1px solid var(--gold);padding:0 4px;min-height:44px;width:8ch;max-width:100%;text-align:center}
+.inc input:focus{outline:none;background:#f6d8891a}
+.result{margin-top:14px;display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:center}
+.result code{font:500 clamp(16px,1.8vw,20px) ui-monospace,Menlo,monospace;color:var(--gold);overflow-wrap:anywhere;text-shadow:0 0 14px #f6d88966}
+.wand{display:inline-flex;align-items:center;gap:10px;background:none;border:1px solid var(--gold);color:var(--gold);border-radius:40px;padding:0 20px;min-height:46px;font-size:14.5px;transition:background .3s,color .3s}
+.wand:hover{background:var(--gold);color:var(--ink)}
+.ex{font-size:14.5px;color:var(--dim);margin-top:12px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(30px,5vw,72px)}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.seals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 12px;margin-top:14px}
+.seal{text-align:center}
+.seal .w{width:72px;height:72px;margin:0 auto 8px;display:grid;place-items:center;font:700 15px "Cormorant Garamond",serif;color:#3a2a06;background:radial-gradient(circle at 35% 30%,#fff2c4,#f6d889 40%,#c9a14a 80%,#a9832f);border-radius:50% 48% 52% 47%/48% 52% 46% 54%;box-shadow:inset 0 0 0 4px #e7c46e,inset 0 0 0 5px #a9832f88,0 10px 24px -10px #000}
+.seal b{display:block;font-weight:500;font-size:15px}.seal small{display:block;font-size:13px;color:var(--dim);line-height:1.4}
+.life{display:grid;grid-template-columns:minmax(0,1fr) 50px minmax(0,1fr) 50px minmax(0,1fr);align-items:start;text-align:center}
+.life .a{height:1px;background:var(--gold);opacity:.6;margin-top:26px;position:relative}
+.life .a::after{content:"";position:absolute;right:0;top:-4px;border:4px solid transparent;border-left:7px solid var(--gold);border-right:0}
+.life .a.d{background:none;border-top:1px dashed var(--gold)}
+.life .o{width:52px;height:52px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;box-shadow:0 0 0 1px #f6d88999;background:#292D91}
+.life .o svg{width:24px;height:24px}
+.life h4{font:600 22px "Cormorant Garamond",serif}.life p{font-size:15px;color:var(--dim);margin:4px 0 0}
+@media(max-width:760px){.life{grid-template-columns:minmax(0,1fr);text-align:left;gap:4px}.life .a{display:none}.life>div{display:grid;grid-template-columns:52px minmax(0,1fr);gap:0 14px;padding:10px 0}.life .o{grid-row:span 2;margin:0}}
+.never{list-style:none;padding:0;margin:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+.never li{display:flex;gap:10px;align-items:flex-start;font-size:15px;padding:12px 14px;border:1px solid #e88aa040;border-radius:10px;color:var(--soft)}
+.never li::before{content:"✕";color:#f0a0b4;font-size:13px;margin-top:2px}
+
+/* ---------- VII scroll ---------- */
+.scroll{position:relative;max-width:1060px;margin:0 auto;color:var(--ink)}
+.scroll .rod{height:28px;border-radius:14px;background:linear-gradient(180deg,#e8d3a1,#b89150 60%,#8a6a2f);position:relative;margin:0 -22px;box-shadow:0 10px 20px -8px #000}
+.scroll .rod::before,.scroll .rod::after{content:"";position:absolute;top:-6px;width:20px;height:40px;border-radius:10px;background:linear-gradient(180deg,#f6d889,#a9832f)}
+.scroll .rod::before{left:-8px}.scroll .rod::after{right:-8px}
+.scroll .sh{background:linear-gradient(90deg,#e6d3ab,#f5e9d0 6%,#f8f0de 50%,#f5e9d0 94%,#e6d3ab);padding:clamp(26px,4vw,48px) clamp(20px,5vw,60px)}
+.scroll .top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;border-bottom:1px solid #a07c1f55;padding-bottom:16px}
+.moon{display:flex;align-items:center;gap:16px}
+.moon svg{width:76px;height:76px;filter:drop-shadow(0 0 12px #f6d88988)}
+.moon b{font:600 42px/1 "Cormorant Garamond",serif;color:var(--ink)}.moon small{display:block;font-size:14px;color:#55588a}
+.reset{background:none;border:0;border-bottom:1px solid #a07c1f;color:#7a5c16;min-height:44px;padding:0;font-size:14.5px}
+.ckg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px clamp(20px,3vw,40px)}
+@media(max-width:820px){.ckg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.ckg{grid-template-columns:minmax(0,1fr)}}
+.ckg h4{font:600 22px "Cormorant Garamond",serif;color:#7a5c16;margin:18px 0 4px}
+.ck label{display:flex;gap:10px;align-items:flex-start;padding:5px 0;cursor:pointer;font-weight:400;font-size:15.5px;line-height:1.45;color:#2b2e66}
+.ck input{position:absolute;opacity:0;width:1px;height:1px}
+.ck .s{flex:none;width:20px;height:20px;margin-top:1px}
+.ck .s path{fill:transparent;stroke:#a07c1f;stroke-width:1.4;transition:fill .3s}
+.ck input:checked+.s path{fill:#e9b93a}
+.ck input:focus-visible+.s{outline:2px solid var(--roy);outline-offset:2px}
+.ck input:checked~span{color:#7d7fa8;text-decoration:line-through;text-decoration-color:#c9a54a}
+
+/* ---------- VIII accordion ---------- */
+.spirit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;text-align:center;margin-bottom:clamp(50px,6vw,80px)}
+.spirit div{padding:22px 10px;border-top:1px solid var(--line)}
+.spirit b{display:block;font:600 24px "Cormorant Garamond",serif;color:var(--gold)}
+.spirit small{font-size:14px;color:var(--dim)}
+@media(max-width:700px){.spirit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.acc details{border-top:1px solid var(--hair)}
+.acc details:last-child{border-bottom:1px solid var(--hair)}
+.acc summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:64px minmax(0,1fr) 30px;align-items:center;gap:12px;padding:20px 0;min-height:64px}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .rn{font:600 30px "Cormorant Garamond",serif;color:transparent;-webkit-text-stroke:1px var(--gold)}
+.acc summary h3{font:600 27px/1.15 "Cormorant Garamond",serif}
+.acc summary small{display:block;font:300 15px "Be Vietnam Pro",sans-serif;color:var(--dim);margin-top:4px}
+.acc summary .pl{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);position:relative;transition:transform .4s}
+.acc summary .pl::before,.acc summary .pl::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1px;background:var(--gold);transform:translate(-50%,-50%)}
+.acc summary .pl::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .4s}
+.acc details[open] .pl::after{transform:translate(-50%,-50%) rotate(0)}
+.acc summary:hover h3{color:var(--gold)}
+.acc .bd{padding:0 0 28px 76px}
+.acc .bd h4{font:600 19px "Cormorant Garamond",serif;color:var(--gold);margin:14px 0 4px}
+.acc .bd h4:first-child{margin-top:0}
+.acc .g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.acc .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+@media(max-width:760px){.acc .bd{padding-left:0}.acc .g3,.acc .g2{grid-template-columns:minmax(0,1fr)}.acc summary{grid-template-columns:46px minmax(0,1fr) 30px}}
+.dodont{width:100%;border-collapse:collapse;margin-top:6px}
+.dodont th{text-align:left;font:600 19px "Cormorant Garamond",serif;padding:8px 12px;border-bottom:1px solid var(--line)}
+.dodont th:first-child{color:#bfe6c4}.dodont th:last-child{color:#f0a0b4}
+.dodont td{padding:10px 12px;vertical-align:top;border-bottom:1px solid var(--hair);font-size:15px;width:50%}
+@media(max-width:600px){.dodont,.dodont tbody,.dodont tr,.dodont td{display:block;width:auto}.dodont thead{display:none}.dodont td::before{content:attr(data-l);display:block;font-size:12.5px;letter-spacing:.08em;margin-bottom:2px}.dodont td:first-child::before{color:#bfe6c4}.dodont td:last-child::before{color:#f0a0b4}}
+.steps5{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;counter-reset:s}
+.steps5 li{counter-increment:s;position:relative;padding:44px 8px 0;text-align:center;font-size:14.5px;line-height:1.4}
+.steps5 li::before{content:counter(s);position:absolute;top:0;left:50%;transform:translateX(-50%);width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:600 17px/32px "Cormorant Garamond",serif;color:var(--ink);background:var(--gold)}
+.steps5 li:not(:last-child)::after{content:"";position:absolute;top:16px;left:calc(50% + 22px);right:calc(-50% + 18px);height:1px;background:var(--gold);opacity:.5}
+@media(max-width:700px){.steps5{grid-template-columns:minmax(0,1fr)}.steps5 li{text-align:left;padding:4px 0 10px 46px}.steps5 li::before{left:0;transform:none}.steps5 li:not(:last-child)::after{left:15px;right:auto;top:34px;bottom:0;width:1px;height:auto}}
+.eval{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.eval h5{margin:0 0 6px;font:600 18px "Cormorant Garamond",serif;color:var(--ivory)}
+.eval span{display:block;font-size:14.5px;padding:3px 0;color:var(--soft)}
+.eval span::before{content:"✧ ";color:var(--gold)}
+@media(max-width:760px){.eval{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- IX journey ---------- */
+.meet{position:relative;padding-top:clamp(160px,18vw,250px)}
+.meet .ht{position:absolute;right:-4vw;top:0;width:clamp(280px,40vw,580px);-webkit-mask-image:linear-gradient(180deg,transparent,#000 22%);mask-image:linear-gradient(180deg,transparent,#000 22%);filter:drop-shadow(0 0 30px #f6d88944) saturate(.85);opacity:.95}
+.meet .hb{position:absolute;left:-4vw;bottom:-20px;width:clamp(240px,34vw,500px);filter:drop-shadow(0 0 30px #f6d88944) saturate(.85);opacity:.95}
+.meet .spark{position:absolute;left:50%;top:clamp(50px,6vw,100px);width:120px;height:120px;transform:translateX(-50%);background:radial-gradient(circle,#fff8e0 0,#f6d889 18%,#f6d88933 45%,transparent 70%);animation:pulse 4s ease-in-out infinite}
+.journey{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);padding-top:50px;z-index:1}
+.journey::before{content:"";position:absolute;top:17px;left:16%;right:16%;height:1px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold),transparent);opacity:.6}
+.journey>div{position:relative}
+.journey>div::before{content:"";position:absolute;top:-41px;left:50%;width:14px;height:14px;transform:translateX(-50%);border-radius:50%;background:var(--gold);box-shadow:0 0 14px var(--gold)}
+.journey h3{font:600 26px "Cormorant Garamond",serif;text-align:center}
+.journey .when{display:block;text-align:center;font-size:13.5px;color:var(--gold);letter-spacing:.06em;margin-bottom:12px}
+.journey ul.dots li{font-size:15.5px}
+.journey .bold{font:italic 600 21px/1.35 "Cormorant Garamond",serif;color:var(--ivory);margin-top:10px}
+@media(max-width:860px){.journey{grid-template-columns:minmax(0,1fr);padding:0 0 0 30px;border-left:1px solid #f6d88980;margin-left:8px}.journey::before{display:none}.journey>div::before{top:6px;left:-38px;transform:none}.journey h3,.journey .when{text-align:left}}
+.letters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:clamp(60px,8vw,96px);position:relative;z-index:1;padding-bottom:clamp(110px,13vw,190px)}
+.letters .pg{background:linear-gradient(180deg,#f8f0de,#f0e1c0);color:var(--ink);padding:26px 28px 20px;border-radius:3px;box-shadow:0 30px 50px -24px #000}
+.letters .pg:first-child{transform:rotate(-1deg)}.letters .pg:last-child{transform:rotate(.8deg)}
+.letters h3{font:600 25px "Cormorant Garamond",serif;color:var(--ink);display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.letters h3 small{font:400 28px "Great Vibes",cursive;color:#a07c1f}
+@media(max-width:760px){.letters{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- close ---------- */
+.fin{text-align:center;padding:clamp(90px,11vw,160px) 0 40px;position:relative}
+.fin .moonbig{width:clamp(100px,11vw,150px);margin:0 auto 6px;display:block;filter:drop-shadow(0 0 40px #f6d88966)}
+.fin .script{font-size:clamp(54px,9.5vw,128px);line-height:1;text-shadow:0 0 30px #f6d88966}
+.fin p{max-width:60ch;margin:16px auto}
+.fin .ty{font:600 clamp(24px,2.8vw,32px) "Cormorant Garamond",serif;color:var(--ivory);margin-top:26px}
+.fin .dv{position:absolute;width:clamp(100px,11vw,160px);animation:glide 10s ease-in-out infinite}
+.foot{margin-top:70px;padding:22px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--dim)}
+.foot nav{display:flex;gap:4px;flex-wrap:wrap}.foot nav a{display:flex;align-items:center;gap:6px;text-decoration:none;padding:0 10px;min-height:44px}.foot nav a:hover{color:var(--gold)}
+</style>
+</head>
+<body>
+<div class="sky" aria-hidden="true"><canvas id="sky"></canvas></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3c6"/><stop offset=".5" stop-color="#F6D889"/><stop offset="1" stop-color="#b8902e"/></linearGradient>
+  <path id="spk" d="M0-10C1-2 2-1 10 0 2 1 1 2 0 10-1 2-2 1-10 0-2-1-1-2 0-10Z"/>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></symbol>
+  <symbol id="i-map" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="5" r="1.6"/><circle cx="20" cy="5" r="1.6"/><circle cx="4" cy="19" r="1.6"/><circle cx="20" cy="19" r="1.6"/><path d="M5.3 6.2 9.8 10M18.7 6.2 14.2 10M5.3 17.8 9.8 14M18.7 17.8 14.2 14"/></symbol>
+  <symbol id="i-cards" viewBox="0 0 24 24"><rect x="3" y="5" width="11" height="15" rx="1.5" transform="rotate(-8 8 12)"/><rect x="10" y="4" width="11" height="15" rx="1.5" transform="rotate(8 15 11)"/></symbol>
+  <symbol id="i-lib" viewBox="0 0 24 24"><path d="M3 5.5C6 4 9 4 12 6c3-2 6-2 9-.5V19c-3-1.5-6-1.5-9 .5-3-2-6-2-9-.5z"/><path d="M12 6v13.5"/></symbol>
+  <symbol id="i-flow" viewBox="0 0 24 24"><circle cx="4" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="20" cy="12" r="2"/><path d="M6 12h4M14 12h4"/><path d="M12 10c0-4 8-4 8 0" stroke-dasharray="2 2"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+  <symbol id="i-scroll" viewBox="0 0 24 24"><path d="M6 4h11a2 2 0 0 1 2 2v12a2 2 0 0 0 2 2H8a2 2 0 0 1-2-2V4z"/><path d="M9 9h7M9 12h7M9 15h4"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3c.6 4.5 1.5 5.4 6 6-4.5.6-5.4 1.5-6 6-.6-4.5-1.5-5.4-6-6 4.5-.6 5.4-1.5 6-6z"/></symbol>
+  <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3fa8"/><stop offset=".5" stop-color="#292D91"/><stop offset="1" stop-color="#171B69"/></linearGradient>
+  <g id="cardFrame"><rect x="1" y="1" width="118" height="198" rx="8" fill="url(#cardBg)" stroke="#F6D889" stroke-width="1.5"/><rect x="8" y="8" width="104" height="184" rx="4" fill="none" stroke="#F6D889" stroke-opacity=".6"/><path d="M60 14 l3 6 6 3-6 3-3 6-3-6-6-3 6-3z M60 168 l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="#F6D889"/></g>
+  <g id="gSun" stroke="#F6D889" fill="none" stroke-width="1.4"><circle r="18" fill="#F6D889" fill-opacity=".2"/><path d="M0-26V-40M0 26V40M-26 0H-40M26 0H40M18-18 28-28M-18 18-28 28M18 18 28 28M-18-18-28-28"/><circle r="10" fill="#F6D889"/></g>
+  <g id="gMoon"><path d="M10-30A32 32 0 1 0 10 30 24 24 0 1 1 10-30Z" fill="#F6D889"/><g fill="#F5E9D0"><use href="#spk" transform="translate(22 -26) scale(.5)"/><use href="#spk" transform="translate(30 10) scale(.35)"/></g></g>
+  <g id="gStar"><use href="#spk" fill="#F6D889" transform="scale(3.2)"/><circle r="38" fill="none" stroke="#F6D889" stroke-opacity=".6"/></g>
+  <g id="gEye" stroke="#F6D889" fill="none" stroke-width="1.6"><path d="M-36 0Q0-30 36 0Q0 30-36 0Z"/><circle r="11" fill="#F6D889"/><path d="M0-30V-42M-22-22-30-30M22-22 30-30"/></g>
+  <symbol id="cardSun" viewBox="0 0 120 200"><use href="#cardFrame"/><use href="#gSun" transform="translate(60 100)"/></symbol>
+  <symbol id="cardMoon" viewBox="0 0 120 200"><use href="#cardFrame"/><use href="#gMoon" transform="translate(60 100)"/></symbol>
+  <symbol id="cardStar" viewBox="0 0 120 200"><use href="#cardFrame"/><use href="#gStar" transform="translate(60 100)"/></symbol>
+  <symbol id="cardEye" viewBox="0 0 120 200"><use href="#cardFrame"/><use href="#gEye" transform="translate(60 100)"/></symbol>
+</defs></svg>
+
+<nav class="snav" id="snav" aria-label="Điều hướng nhanh">
+  <a href="#ban-do"><svg class="ico"><use href="#i-map"/></svg><span>Bản đồ</span></a>
+  <a href="#bo-bai"><svg class="ico"><use href="#i-cards"/></svg><span>Đầu việc</span></a>
+  <a href="#thu-vien"><svg class="ico"><use href="#i-lib"/></svg><span>Kiến thức</span></a>
+  <a href="#quy-trinh"><svg class="ico"><use href="#i-flow"/></svg><span>Quy trình</span></a>
+  <a href="#cuon-giay"><svg class="ico"><use href="#i-scroll"/></svg><span>Checklist</span></a>
+  <a href="#member"><svg class="ico"><use href="#i-user"/></svg><span>Member mới</span></a>
+</nav>
+
+<!-- COVER (the reader's own key visual) -->
+<header id="top">
+  <div class="cover"><img src="hero.jpg" alt="Bìa Training Design — OwnLight'27: hai bàn tay vươn về nhau giữa bầu trời pastel, chim bồ câu bay qua dòng chữ Training Design" width="1153" height="648"></div>
+  <div class="dusk">
+    <svg class="st" viewBox="0 0 1440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g id="duskStars"></g></svg>
+    <nav class="cnav" aria-label="Các chương">
+      <a href="#loi-mo"><svg class="ico"><use href="#i-home"/></svg><span>Lời mở đầu</span></a>
+      <a href="#ban-do"><svg class="ico"><use href="#i-map"/></svg><span>Bản đồ cuốn sổ</span></a>
+      <a href="#bo-bai"><svg class="ico"><use href="#i-cards"/></svg><span>Đầu việc</span></a>
+      <a href="#thu-vien"><svg class="ico"><use href="#i-lib"/></svg><span>Kiến thức</span></a>
+      <a href="#quy-trinh"><svg class="ico"><use href="#i-flow"/></svg><span>Quy trình</span></a>
+      <a href="#member"><svg class="ico"><use href="#i-user"/></svg><span>Member mới</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- PROLOGUE -->
+<section class="prologue" id="loi-mo">
+  <div class="stage" id="stage">
+    <div class="layer" data-depth="6" aria-hidden="true">
+      <svg viewBox="0 0 1440 860" preserveAspectRatio="xMidYMid slice" style="width:100%;height:100%">
+        <defs>
+          <radialGradient id="halo" cx=".5" cy=".78" r=".55"><stop offset="0" stop-color="#F6D889" stop-opacity=".38"/><stop offset=".35" stop-color="#7770C5" stop-opacity=".2"/><stop offset="1" stop-color="#171B69" stop-opacity="0"/></radialGradient>
+          <radialGradient id="neb1"><stop offset="0" stop-color="#7770C5" stop-opacity=".4"/><stop offset="1" stop-color="#7770C5" stop-opacity="0"/></radialGradient>
+          <radialGradient id="moonHalo"><stop offset=".3" stop-color="#F6D889" stop-opacity=".28"/><stop offset="1" stop-color="#F6D889" stop-opacity="0"/></radialGradient>
+        </defs>
+        <ellipse cx="260" cy="240" rx="380" ry="200" fill="url(#neb1)"/><ellipse cx="1180" cy="520" rx="420" ry="230" fill="url(#neb1)" opacity=".7"/>
+        <rect width="1440" height="860" fill="url(#halo)"/>
+        <g transform="translate(1210 130)"><circle r="110" fill="url(#moonHalo)"/><path d="M30-40A50 50 0 1 0 30 40 38 38 0 1 1 30-40Z" fill="url(#gold)"/></g>
+        <g stroke="#F6D889" stroke-opacity=".35" fill="#F5E9D0"><path d="M120 110 L190 80 L250 120 L300 90 M250 120 L270 180" fill="none"/><circle cx="120" cy="110" r="2.2"/><circle cx="190" cy="80" r="2.6"/><circle cx="250" cy="120" r="2"/><circle cx="300" cy="90" r="2.4"/><circle cx="270" cy="180" r="1.8"/><path d="M1040 290 L1090 260 L1150 275 L1180 230" fill="none"/><circle cx="1040" cy="290" r="2"/><circle cx="1090" cy="260" r="2.6"/><circle cx="1150" cy="275" r="2"/><circle cx="1180" cy="230" r="2.4"/></g>
+        <g id="stageStars"></g>
+      </svg>
+    </div>
+    <div class="ribbon layer" data-depth="14" aria-hidden="true">
+      <svg viewBox="0 0 1440 400" preserveAspectRatio="none"><defs><linearGradient id="rib" x1="0" x2="1"><stop offset="0" stop-color="#F6D889" stop-opacity="0"/><stop offset=".2" stop-color="#F6D889"/><stop offset=".55" stop-color="#e3b85a"/><stop offset=".85" stop-color="#F6D889"/><stop offset="1" stop-color="#F6D889" stop-opacity="0"/></linearGradient></defs>
+        <path d="M-20 300 C220 120 420 380 700 250 S1150 60 1460 190" fill="none" stroke="url(#rib)" stroke-width="16" stroke-linecap="round" opacity=".85"/>
+        <path d="M-20 300 C220 120 420 380 700 250 S1150 60 1460 190" fill="none" stroke="#fff6d8" stroke-width="2" opacity=".7" transform="translate(0 -5)"/>
+        <path d="M-20 340 C260 220 480 360 720 300 S1180 160 1460 240" fill="none" stroke="#A6A0DC" stroke-width="5" opacity=".35"/></svg>
+    </div>
+    <div class="ttl rv">
+      <span class="script pre">Head Des</span>
+      <h2 class="name">Minh Trân</h2>
+      <p class="role">Trưởng tiểu ban Design · Phó ban Truyền thông</p>
+    </div>
+    <div class="card c1" style="left:9%;top:40%;--r:-14deg;animation-delay:-2s" data-depth="22" aria-hidden="true"><svg viewBox="0 0 120 200"><use href="#cardSun"/></svg></div>
+    <div class="card c2" style="right:9%;top:46%;--r:12deg;animation-delay:-5s" data-depth="26" aria-hidden="true"><svg viewBox="0 0 120 200"><use href="#cardMoon"/></svg></div>
+    <div class="card c3" style="left:21%;top:20%;width:clamp(56px,6vw,86px);--r:8deg;animation-delay:-1s;opacity:.85" data-depth="12" aria-hidden="true"><svg viewBox="0 0 120 200"><use href="#cardStar"/></svg></div>
+    <div class="card c4" style="right:22%;top:17%;width:clamp(52px,5.4vw,80px);--r:-10deg;animation-delay:-6s;opacity:.8" data-depth="10" aria-hidden="true"><svg viewBox="0 0 120 200"><use href="#cardEye"/></svg></div>
+    <img class="dove" src="dove.png" alt="" style="left:4%;top:12%;width:clamp(100px,12vw,180px)" data-depth="30">
+    <img class="dove" src="dove.png" alt="" style="right:5%;bottom:26%;width:clamp(64px,7vw,104px);transform:scaleX(-1);animation-delay:-4s" data-depth="18">
+    <div class="sbook" aria-hidden="true">
+      <svg viewBox="0 0 800 400">
+        <defs>
+          <linearGradient id="beamG" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#fff6d8" stop-opacity=".95"/><stop offset=".4" stop-color="#F6D889" stop-opacity=".4"/><stop offset="1" stop-color="#F6D889" stop-opacity="0"/></linearGradient>
+          <linearGradient id="pageL" x1="0" x2="1"><stop offset="0" stop-color="#e7d5ac"/><stop offset=".7" stop-color="#f8efdb"/><stop offset="1" stop-color="#d9c08a"/></linearGradient>
+          <linearGradient id="pageR" x1="1" x2="0"><stop offset="0" stop-color="#e7d5ac"/><stop offset=".7" stop-color="#f8efdb"/><stop offset="1" stop-color="#d9c08a"/></linearGradient>
+          <linearGradient id="cover" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a3fa8"/><stop offset="1" stop-color="#14175a"/></linearGradient>
+          <filter id="bl8"><feGaussianBlur stdDeviation="8"/></filter>
+          <radialGradient id="pglow"><stop offset="0" stop-color="#fff6d8" stop-opacity=".9"/><stop offset="1" stop-color="#F6D889" stop-opacity="0"/></radialGradient>
+        </defs>
+        <g class="beam"><path d="M300 200 L500 200 L700 -320 L100 -320Z" fill="url(#beamG)" filter="url(#bl8)"/><path d="M370 195 L430 195 L520 -300 L280 -300Z" fill="url(#beamG)" opacity=".8" filter="url(#bl8)"/><ellipse cx="400" cy="190" rx="210" ry="70" fill="url(#pglow)"/></g>
+        <path d="M40 310 Q400 280 760 310 L770 342 Q400 310 30 342Z" fill="url(#cover)" stroke="#F6D889" stroke-width="1.5"/>
+        <g fill="none" stroke="#c9ad73"><path d="M400 298 Q250 258 70 280"/><path d="M400 292 Q250 252 74 272"/><path d="M400 298 Q550 258 730 280"/><path d="M400 292 Q550 252 726 272"/></g>
+        <path d="M400 282 Q250 238 82 260 L118 114 Q262 90 400 142Z" fill="url(#pageL)"/>
+        <path d="M400 282 Q550 238 718 260 L682 114 Q538 90 400 142Z" fill="url(#pageR)"/>
+        <path d="M400 142 L400 282" stroke="#b8975a" stroke-width="2"/>
+        <g stroke="#8a7a55" stroke-opacity=".45" stroke-width="2" stroke-linecap="round" fill="none"><path d="M150 140 Q250 124 360 154"/><path d="M146 158 Q250 142 360 172"/><path d="M142 176 Q250 160 360 190"/><path d="M440 154 Q550 124 650 140"/><path d="M440 172 Q550 142 654 158"/></g>
+        <g transform="translate(560 208)" stroke="#a07c1f" fill="none" stroke-width="1.4"><circle r="22"/><use href="#spk" fill="#a07c1f" stroke="none" transform="scale(.9)"/></g>
+        <g fill="#fff6d8"><use href="#spk" transform="translate(360 60) scale(.9)"/><use href="#spk" transform="translate(470 24) scale(.6)"/><use href="#spk" transform="translate(300 10) scale(.5)"/><use href="#spk" transform="translate(520 90) scale(.45)"/><use href="#spk" transform="translate(430 -40) scale(.7)"/></g>
+        <path d="M470 282 L470 362 L480 350 L490 362 L490 278" fill="#7770C5"/>
+      </svg>
+    </div>
+  </div>
+  <div class="wrap">
+  <p class="quote rv">From ideas to visuals –<span>from visuals to OwnLight.</span></p>
+  <div class="letter rv">
+    <p>Ban Design là nơi <strong>ý tưởng được chuyển hóa thành hình ảnh</strong>. Mỗi sản phẩm không chỉ đẹp, mà còn truyền tải thông điệp, tinh thần và bản sắc của dự án.</p>
+    <p>Với chúng mình, thiết kế không đơn thuần là sắp xếp hình ảnh, màu sắc hay chữ viết — mà là <strong>cách kể chuyện</strong>, kết nối mọi người và tạo nên dấu ấn riêng.</p>
+    <p>Cuốn sổ này giúp bạn hiểu về ban, những công việc bạn sẽ đảm nhận, kiến thức cần có và nguyên tắc làm việc chung.</p>
+    <p><strong>Bạn không cần hoàn hảo ngay từ đầu.</strong> Điều chúng mình mong là tinh thần chủ động học hỏi, trách nhiệm, sẵn sàng nhận góp ý và không ngừng sáng tạo — để mỗi sản phẩm là một dấu mốc cho sự trưởng thành của chính bạn.</p>
+    <div class="sg">Minh Trân<small>Trưởng tiểu ban Design · Phó ban Truyền thông<br>thay mặt OwnLight Design Team</small></div>
+  </div>
+</div></section>
+
+<!-- MAP -->
+<section class="ch" id="ban-do"><div class="wrap">
+  <div class="head c rv"><div class="kick">BẢN ĐỒ CUỐN SỔ</div><h2>Mười chương, một hành trình</h2><p class="lead">Toàn bộ nội dung được chia thành các chủ đề lớn. Chạm vào một nhánh để đi thẳng tới chương đó.</p></div>
+  <div class="mm rv" id="mm">
+    <svg class="lines" aria-hidden="true"><g id="mmlines" fill="none" stroke="#F6D889" stroke-opacity=".45"></g></svg>
+    <div class="core"><div><span class="script">OwnLight</span><b>Ban Design</b></div></div>
+    <div class="mmroot">Ban Design OwnLight</div>
+    <ol id="mmlist"></ol>
+  </div>
+</div></section>
+
+<!-- I -->
+<section class="ch" id="the-gioi"><div class="wrap">
+  <div class="head rv"><div class="kick">CHƯƠNG I</div><h2>Tổng quan về ban Design</h2><span class="script en">Who we are</span>
+    <p class="lead">Ban Design (Des) <strong>xây dựng, phát triển và thể hiện hình ảnh trực quan</strong> của OwnLight — kết nối nội dung, thông điệp và định hướng dự án với cộng đồng bằng ngôn ngữ hình ảnh.</p>
+    <p>Des không chỉ lo phần thẩm mỹ, mà còn đảm bảo mỗi sản phẩm <strong>truyền tải đúng tinh thần, mục đích và nội dung</strong> — thông qua concept, hình ảnh, màu sắc, typography, bố cục và yếu tố đồ họa.</p></div>
+
+  <span class="subk rv">Vai trò</span><h3 class="sub rv" style="margin-bottom:30px">Bốn vai trò của ban</h3>
+  <div class="tree rv">
+    <div class="root">Ban Design</div><div class="stem"></div>
+    <div class="kids" id="kids"></div>
+  </div>
+
+  <div class="blk">
+    <span class="subk rv">Nhiệm vụ</span><h3 class="sub rv" style="margin-bottom:24px">Chín nhiệm vụ, chia làm ba nhóm</h3>
+    <div class="groups rv">
+      <div><h4><small>Sáng tạo</small>Thiết kế &amp; ý tưởng</h4><ul class="dots"><li>Thiết kế các ấn phẩm truyền thông theo yêu cầu của dự án.</li><li>Xây dựng <b>concept</b> và định hướng hình ảnh cho hoạt động, chiến dịch.</li><li>Tìm kiếm, tổng hợp và phát triển <b>reference</b>.</li></ul></div>
+      <div><h4><small>Phối hợp</small>Triển khai &amp; bàn giao</h4><ul class="dots"><li>Phối hợp cùng các ban khác để triển khai sản phẩm.</li><li>Chỉnh sửa, hoàn thiện và bàn giao sản phẩm thiết kế.</li><li>Duy trì <b>sự đồng bộ</b> trong hình ảnh của OwnLight.</li></ul></div>
+      <div><h4><small>Phát triển</small>Quản lý &amp; học hỏi</h4><ul class="dots"><li>Quản lý, lưu trữ và bàn giao các file thiết kế.</li><li>Tham gia brainstorm, đóng góp ý tưởng và hoạt động chuyên môn.</li><li>Chủ động học hỏi, nâng cao kỹ năng và <b>chia sẻ kiến thức</b>.</li></ul></div>
+    </div>
+  </div>
+</div></section>
+
+<!-- II -->
+<section class="ch" id="bo-bai"><div class="wrap">
+  <div class="head c rv"><div class="kick">CHƯƠNG II</div><h2>Các đầu việc của members</h2><span class="script en">The four arcana</span><p class="lead">Bốn nhóm sản phẩm bạn sẽ thực hiện. <strong>Chạm vào lá bài</strong> để lật mặt sau và xem chi tiết.</p></div>
+  <div class="deck" id="deck"></div>
+  <p class="muted rv" style="text-align:center;margin-top:60px">Task được phân công theo <b>nhu cầu dự án</b>, <b>khả năng chuyên môn</b>, mức độ phù hợp và tình hình hoạt động của ban.</p>
+
+  <div class="blk oct">
+    <div class="rv"><span class="subk">Concept Development</span><h3 class="sub">Tám câu hỏi trước khi bắt tay vào thiết kế</h3>
+      <p><b>Concept</b> là định hướng sáng tạo chủ đạo giúp mọi yếu tố trong thiết kế kết nối với nhau.</p>
+      <p>Nó thể hiện qua màu sắc, hình ảnh, bố cục, typography, chất liệu đồ họa và cách truyền tải nội dung.</p>
+      <p class="muted">Tránh chọn concept chỉ theo sở thích cá nhân. Concept phù hợp phải <b>đáp ứng brief</b>, truyền tải được nội dung và triển khai được trong thực tế.</p></div>
+    <div class="ring rv" id="ring"><svg viewBox="0 0 600 600" aria-hidden="true"><g transform="translate(300 300)" fill="none" stroke="#F6D889"><circle r="200" stroke-opacity=".3"/><circle r="120" stroke-opacity=".18"/><path id="octa" stroke-opacity=".55"/><circle r="40" fill="#F6D889" fill-opacity=".12"/><use href="#spk" fill="#F6D889" stroke="none" transform="scale(3)"/></g></svg></div>
+  </div>
+
+  <div class="blk">
+    <p class="bigq rv">Reference là nguồn để <em>mở rộng</em> ý tưởng, không phải khuôn mẫu để sao chép.</p>
+    <div class="rflow rv">
+      <div><h4><small>Bước 1</small>Vì sao cần research</h4><ul class="dots"><li>Hiểu phong cách thiết kế hợp với task.</li><li>Tìm cách thể hiện nội dung trực quan.</li><li>Tham khảo bố cục, màu sắc, typography.</li><li>Học cách kết hợp yếu tố hình ảnh.</li><li>Xác định hướng triển khai có thể áp dụng.</li></ul></div>
+      <div class="arrow"></div>
+      <div><h4><small>Bước 2</small>Tìm ở đâu</h4><ul class="plat"><li><b>Pinterest</b> — moodboard, concept, phong cách</li><li><b>Behance</b> — dự án hoàn chỉnh, cách trình bày</li><li><b>Dribbble</b> — đồ họa, typography, illustration</li><li><b>Google Fonts</b> — font chữ</li><li><b>Unsplash</b> — hình ảnh</li><li><b>Pexels</b> — hình ảnh và video</li></ul></div>
+      <div class="arrow"></div>
+      <div><h4><small>Bước 3</small>Dùng sao cho hiệu quả</h4><ul class="dots"><li>Tìm <b>nhiều nguồn</b>, không phụ thuộc một sản phẩm.</li><li>Phân tích vì sao reference phù hợp.</li><li>Chọn lọc yếu tố có thể ứng dụng.</li><li>Kết hợp nhiều nguồn để tạo <b>hướng riêng</b>.</li><li>Đảm bảo sáng tạo và hợp định hướng OwnLight.</li></ul></div>
+    </div>
+  </div>
+  <div class="recap rv"><svg viewBox="-12 -12 24 24"><use href="#spk" fill="#F6D889"/></svg><p>Ghi nhớ: hiểu brief → đặt đủ tám câu hỏi → research có chọn lọc → tạo hướng riêng.</p></div>
+</div></section>
+
+<!-- III -->
+<section class="ch" id="thu-vien"><div class="wrap">
+  <div class="head rv"><div class="kick">CHƯƠNG III</div><h2>Kiến thức thiết kế cơ bản</h2><span class="script en">The magical library</span><p class="lead">Bảy trang sách nền tảng. <strong>Chạm vào dải ruy băng đánh dấu</strong> để lật tới từng chủ đề — mỗi trang trái là lý thuyết, trang phải là ví dụ minh họa.</p></div>
+  <div class="tome rv">
+    <div class="marks" role="tablist" id="marks" aria-label="Chủ đề kiến thức"></div>
+    <div class="page l" id="pl" role="tabpanel"></div>
+    <div class="page r" id="pr"></div>
+  </div>
+</div></section>
+
+<!-- IV -->
+<section class="ch" id="cong-cu"><div class="wrap">
+  <div class="head c rv"><div class="kick">CHƯƠNG IV</div><h2>Công cụ &amp; tài nguyên</h2><span class="script en">Three enchanted tools</span><p class="lead">So sánh ba công cụ chính theo cùng một tiêu chí để biết <strong>nên dùng công cụ nào cho việc gì</strong>.</p></div>
+  <div class="tools rv" id="tools"></div>
+  <div class="shelf rv">
+    <span class="subk" style="text-align:center">Nguồn tài nguyên</span><h3 class="sub" style="text-align:center;margin-bottom:24px">Kệ sách tham khảo</h3>
+    <div class="bk" id="shelf"></div>
+    <p class="muted" style="text-align:center;margin-top:18px">Có thể tìm thêm nguồn khác, miễn đảm bảo <b>an toàn, chất lượng, quyền sử dụng</b> và phù hợp với OwnLight.</p>
+  </div>
+</div></section>
+
+<!-- V -->
+<section class="ch" id="quy-trinh"><div class="wrap">
+  <div class="head rv"><div class="kick">CHƯƠNG V</div><h2>Quy trình triển khai task</h2><span class="script en">From brief to final</span><p class="lead">Bảy bước, đi theo thứ tự. Bước 5 và 6 có thể <strong>lặp lại nhiều vòng</strong> cho tới khi sản phẩm được duyệt. Chạm vào từng bước để xem chi tiết.</p></div>
+  <div class="flow rv" id="flow">
+    <svg class="fl" aria-hidden="true"><defs><marker id="ah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 10 5 0 10z" fill="#F6D889"/></marker></defs><path id="fline" fill="none" stroke="#F6D889" stroke-opacity=".55" stroke-dasharray="5 6"/><path id="floop" fill="none" stroke="#F6D889" stroke-width="1.4" marker-end="url(#ah)"/><path id="fbr" fill="none" stroke="#A6A0DC" stroke-dasharray="3 4" marker-end="url(#ah)"/></svg>
+    <span class="loopl" id="loopl">lặp lại tới khi được duyệt</span>
+    <div class="branch" id="branch"><b>Brief chưa rõ?</b><br>Hỏi Core hoặc người phụ trách trước khi làm tiếp.</div>
+    <ol role="tablist" id="nodes" aria-label="Bảy bước"></ol>
+  </div>
+  <p class="mobnote">Brief chưa rõ ở bước 1 → hỏi Core. Bước 5 và 6 lặp lại tới khi được duyệt.</p>
+  <div class="panel" id="panel" role="tabpanel" aria-live="polite"></div>
+  <div class="recap rv"><svg viewBox="-12 -12 24 24"><use href="#spk" fill="#F6D889"/></svg><p>Task chỉ hoàn thành khi sản phẩm đã đáp ứng yêu cầu, được duyệt theo quy trình và được bàn giao đầy đủ.</p></div>
+</div></section>
+
+<!-- VI -->
+<section class="ch" id="ten-file"><div class="wrap">
+  <div class="head c rv"><div class="kick">CHƯƠNG VI</div><h2>Gửi draft, final &amp; quản lý file</h2><span class="script en">The naming spell</span></div>
+
+  <span class="subk rv" style="text-align:center">Quy định đặt tên file</span>
+  <div class="formula rv">
+    <div class="p"><span>Tên task</span><small>Viết liền, dễ nhận biết</small></div><div class="u">_</div>
+    <div class="p"><span>Tên member</span><small>Tên của bạn</small></div><div class="u">_</div>
+    <div class="p"><span>Version</span><small>Draft01, Draft02… hoặc Final</small></div>
+  </div>
+  <div class="gen rv">
+    <p class="inc">Task <input id="nTask" value="RecruitmentPoster" aria-label="Tên task"> · của <input id="nName" value="Linh" aria-label="Tên member"> · bản <input id="nVer" value="Draft01" aria-label="Phiên bản"></p>
+    <div class="result"><code id="nOut"></code><button class="wand" id="nCopy" type="button"><svg class="ico"><use href="#i-star"/></svg><span>Sao chép tên</span></button></div>
+    <p class="ex">Task nhiều sản phẩm có thể thêm tên sản phẩm: <b>Recruitment_Post01_Linh_Final</b>. Nếu task có quy định riêng, làm theo task.</p>
+  </div>
+
+  <div class="blk two">
+    <div class="rv"><span class="subk">Khi gửi sản phẩm</span><h3 class="sub">Sáu chữ "đúng"</h3>
+      <ul class="dots"><li>Đúng <b>file</b></li><li>Đúng <b>phiên bản</b></li><li>Đúng <b>định dạng</b></li><li>Đúng <b>người phụ trách</b></li><li>Đúng <b>nơi gửi</b> (kênh/folder quy định trong task)</li><li>Có <b>thông báo</b> rõ ràng</li></ul>
+      <p class="muted" style="margin-top:10px">Không gửi file chưa được kiểm tra hoặc không thể truy cập.</p></div>
+    <div class="rv"><span class="subk">Định dạng bàn giao</span><h3 class="sub">File xuất &amp; file gốc</h3>
+      <div class="seals" id="seals"></div>
+      <p class="muted" style="margin-top:14px">Xác nhận định dạng phù hợp với task <b>trước khi xuất file</b>.</p></div>
+  </div>
+
+  <div class="blk">
+    <span class="subk rv">Quản lý file</span><h3 class="sub rv" style="margin-bottom:28px">Vòng đời của một file</h3>
+    <div class="life rv">
+      <div><div class="o"><svg viewBox="0 0 24 24" class="ico" style="color:#F6D889"><path d="M6 3h8l4 4v14H6z"/><path d="M9 13h6M9 17h4"/></svg></div><h4>Draft</h4><p>Lưu lại để thuận tiện chỉnh sửa và theo dõi quá trình.</p></div>
+      <div class="a"></div>
+      <div><div class="o"><svg viewBox="0 0 24 24" class="ico" style="color:#F6D889"><path d="M12 3c.6 4.5 1.5 5.4 6 6-4.5.6-5.4 1.5-6 6-.6-4.5-1.5-5.4-6-6 4.5-.6 5.4-1.5 6-6z"/></svg></div><h4>Final</h4><p>Lưu đúng folder, đúng tên, đúng định dạng.</p></div>
+      <div class="a d"></div>
+      <div><div class="o"><svg viewBox="0 0 24 24" class="ico" style="color:#F6D889"><path d="M4 7h16v13H4z"/><path d="M4 7l2-3h12l2 3M9 12h6"/></svg></div><h4>File gốc</h4><p>Bàn giao <b>khi task yêu cầu</b> — nhất là sản phẩm cần chỉnh sửa, tái sử dụng.</p></div>
+    </div>
+    <h4 class="rv" style="font:600 22px 'Cormorant Garamond',serif;margin-top:48px">Trong folder chung, không tự ý:</h4>
+    <ul class="never rv"><li>Xóa file chung</li><li>Di chuyển file của người khác</li><li>Đổi tên file chung khi chưa được phép</li><li>Thay đổi quyền truy cập</li><li>Sửa file đã final khi chưa trao đổi</li></ul>
+  </div>
+</div></section>
+
+<!-- VII -->
+<section class="ch" id="cuon-giay"><div class="wrap">
+  <div class="head c rv"><div class="kick">CHƯƠNG VII</div><h2>Checklist kiểm tra chất lượng</h2><span class="script en">The checking scroll</span><p class="lead">Tự rà soát trước khi gửi draft hoặc final. Mỗi mục được đánh dấu, vầng trăng lại sáng thêm — trình duyệt sẽ nhớ cho bạn.</p></div>
+  <div class="scroll rv">
+    <div class="rod"></div>
+    <div class="sh">
+      <div class="top"><div class="moon"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="mc"><circle cx="50" cy="50" r="40"/></clipPath></defs><circle cx="50" cy="50" r="40" fill="#F6D889"/><circle id="mshadow" cx="50" cy="50" r="40" fill="#292D91" clip-path="url(#mc)"/><circle cx="50" cy="50" r="40" fill="none" stroke="#a07c1f" stroke-width="1.5"/></svg><div><b id="qN">0 / 24</b><small>mục đã kiểm</small></div></div><button class="reset" type="button" data-reset="q">Kiểm lại từ đầu</button></div>
+      <div class="ckg ck" id="qc"></div>
+    </div>
+    <div class="rod"></div>
+  </div>
+</div></section>
+
+<!-- VIII -->
+<section class="ch" id="loi-the"><div class="wrap">
+  <div class="head rv"><div class="kick">CHƯƠNG VIII</div><h2>Quy tắc nội bộ</h2><span class="script en">The oath of the guild</span>
+    <p class="lead">Sáng tạo cần đi cùng <strong>kỷ luật, khả năng phối hợp và trách nhiệm</strong>. Tham gia ban là đồng hành cùng dự án — không chỉ làm những task mình yêu thích.</p></div>
+  <div class="spirit rv"><div><b>Sáng tạo</b><small>ý tưởng được lắng nghe</small></div><div><b>Tôn trọng</b><small>với mọi thành viên</small></div><div><b>Trách nhiệm</b><small>với task và deadline</small></div><div><b>Hỗ trợ</b><small>cùng nhau phát triển</small></div></div>
+  <div class="acc rv" id="acc"></div>
+</div></section>
+
+<!-- IX–X -->
+<section class="ch meet" id="member">
+  <img class="ht" src="hand-top.png" alt="">
+  <div class="spark" aria-hidden="true"></div>
+  <img class="hb" src="hand-bottom.png" alt="">
+  <div class="wrap">
+    <div class="head c rv"><div class="kick">CHƯƠNG IX · X</div><h2>Dành cho member mới</h2><span class="script en">Hand in hand</span></div>
+    <div class="journey rv">
+      <div><span class="when">Ngày đầu tiên</span><h3>Chuẩn bị khi bắt đầu</h3><ul class="dots"><li>Làm quen các <b>kênh hoạt động</b> của OwnLight.</li><li>Đọc tài liệu training và quy tắc nội bộ.</li><li>Làm quen với Core và các members.</li><li>Tìm hiểu các công cụ ban sử dụng.</li><li>Làm quen với <b>folder chung</b>.</li><li>Theo dõi thông báo, chủ động hỏi khi có vấn đề.</li></ul></div>
+      <div><span class="when">Trong suốt quá trình</span><h3>Những điều nên chủ động</h3><ul class="dots"><li>Tìm kiếm <b>reference</b> thường xuyên.</li><li>Luyện kỹ năng; học thêm typography, bố cục, màu sắc.</li><li>Thử nghiệm hướng triển khai mới.</li><li>Trao đổi khi khó khăn; tiếp nhận feedback.</li><li>Theo dõi tiến độ task.</li><li>Chia sẻ kiến thức, tôn trọng mọi người.</li></ul></div>
+      <div><span class="when">Khi còn bỡ ngỡ</span><h3>Chưa nhiều kinh nghiệm?</h3><p>Đừng quá lo lắng. Bắt đầu từ <b>kiến thức cơ bản</b>, làm quen công cụ, tìm reference và thực hành từng bước.</p><p>Bạn sẽ được feedback và học hỏi từ Core cùng các members khác.</p><p class="bold">Không ngại học, không ngại hỏi, không bỏ qua cơ hội để cải thiện.</p></div>
+    </div>
+    <div class="letters">
+      <div class="pg ck"><h3>Làm quen với ban <small id="oN">0/10</small></h3><div id="oc"></div><button class="reset" type="button" data-reset="o">Làm lại</button></div>
+      <div class="pg ck"><h3>Trước task đầu tiên <small id="fN">0/7</small></h3><div id="fc"></div><button class="reset" type="button" data-reset="f">Làm lại</button></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="fin"><div class="wrap">
+  <img class="dv" src="dove.png" alt="" style="left:4%;top:60px">
+  <img class="dv" src="dove.png" alt="" style="right:6%;top:180px;transform:scaleX(-1);width:90px;animation-delay:-5s">
+  <svg class="moonbig" viewBox="0 0 100 100" aria-hidden="true"><path d="M62 10A42 42 0 1 0 62 90 32 32 0 1 1 62 10Z" fill="url(#gold)"/></svg>
+  <div class="script">Welcome to OwnLight</div>
+  <p>Hành trình tại ban Design là hành trình <b>học hỏi, khám phá và phát triển bản thân</b>.</p>
+  <p>Mỗi task, mỗi lần chỉnh sửa, mỗi feedback và mỗi ý tưởng đều có thể trở thành một cơ hội để bạn tiến bộ.</p>
+  <p>Hãy cùng xây dựng một ban Design nơi ý tưởng được lắng nghe, sáng tạo được khuyến khích và mỗi thành viên đều tạo nên giá trị riêng.</p>
+  <div class="ty">Thank you for being a part of OwnLight.</div>
+  <div class="foot"><span>OwnLight Design Team · Design Team Handbook</span><nav aria-label="Chân trang"><a href="#top"><svg class="ico"><use href="#i-home"/></svg>Bìa</a><a href="#ban-do"><svg class="ico"><use href="#i-map"/></svg>Bản đồ</a><a href="#loi-the"><svg class="ico"><use href="#i-moon"/></svg>Quy tắc</a></nav></div>
+</div></footer>
+
+<script>
+{
+document.documentElement.classList.replace('nojs','js');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const dots=a=>`<ul class="dots">${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+const watch=()=>$$('.rv:not(.in)').forEach(el=>io.observe(el));
+
+/* dusk stars */
+{let s='';for(let i=0;i<70;i++){const y=60+Math.random()*240;s+=`<circle cx="${(Math.random()*1440)|0}" cy="${y|0}" r="${(Math.random()*1.3+.4).toFixed(2)}" fill="#F5E9D0" opacity="${(y/300).toFixed(2)}" style="animation:twinkle ${(3+Math.random()*4).toFixed(1)}s ${(-Math.random()*6).toFixed(1)}s infinite"/>`}$('#duskStars').innerHTML=s}
+
+/* dust */
+{const c=$('#sky'),x=c.getContext('2d');let W,H,P=[];const dpr=Math.min(2,devicePixelRatio||1);
+const size=()=>{W=c.width=innerWidth*dpr;H=c.height=innerHeight*dpr;P=Array.from({length:Math.round(innerWidth/14)},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*1.3+.3)*dpr,v:(Math.random()*.15+.04)*dpr,a:Math.random()*7,g:Math.random()<.18}))};
+size();addEventListener('resize',size);
+const draw=t=>{x.clearRect(0,0,W,H);for(const p of P){const al=.3+.3*Math.sin(t/900+p.a);x.beginPath();x.arc(p.x,p.y,p.r,0,7);x.fillStyle=p.g?`rgba(246,216,137,${al})`:`rgba(245,233,208,${al*.8})`;x.fill();if(!reduce){p.y-=p.v;p.x+=Math.sin(t/3000+p.a)*.1*dpr;if(p.y<-5){p.y=H+5;p.x=Math.random()*W}}}if(!reduce)requestAnimationFrame(draw)};
+requestAnimationFrame(draw)}
+
+
+/* stage stars + parallax */
+{let s='';for(let i=0;i<90;i++){s+=`<circle cx="${(Math.random()*1440)|0}" cy="${(Math.random()*600)|0}" r="${(Math.random()*1.4+.4).toFixed(2)}" fill="#F5E9D0" style="animation:twinkle ${(3+Math.random()*4).toFixed(1)}s ${(-Math.random()*6).toFixed(1)}s infinite"/>`}for(let i=0;i<10;i++){s+=`<use href="#spk" fill="#F6D889" transform="translate(${(Math.random()*1440)|0} ${(Math.random()*560)|0}) scale(${(Math.random()*.5+.3).toFixed(2)})" style="animation:twinkle ${(4+Math.random()*3).toFixed(1)}s ${(-Math.random()*5).toFixed(1)}s infinite"/>`}$('#stageStars').innerHTML=s;
+if(!reduce&&matchMedia('(pointer:fine)').matches){const st=$('#stage'),Ls=[...st.querySelectorAll('[data-depth]')];st.addEventListener('pointermove',e=>{const r=st.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5,dy=(e.clientY-r.top)/r.height-.5;Ls.forEach(l=>{const d=+l.dataset.depth;l.style.translate=`${(-dx*d).toFixed(1)}px ${(-dy*d).toFixed(1)}px`})})}}
+/* sticky nav */
+{const sn=$('#snav');new IntersectionObserver(([e])=>sn.classList.toggle('on',!e.isIntersecting&&e.boundingClientRect.top<0),{threshold:0}).observe($('#top'));
+const L=[...sn.querySelectorAll('a')];const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)L.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')=='#'+e.target.id))}),{rootMargin:'-45% 0px -50% 0px'});$$('section[id]').forEach(s=>so.observe(s))}
+
+/* mind map */
+{const ch=[["I","the-gioi","Tổng quan","Vai trò · nhiệm vụ"],["II","bo-bai","Đầu việc","4 nhóm sản phẩm · concept · research"],["III","thu-vien","Kiến thức cơ bản","Bố cục · chữ · màu · phân cấp"],["IV","cong-cu","Công cụ","Canva · Photoshop · Illustrator"],["V","quy-trinh","Quy trình task","7 bước từ brief tới final"],["VI","ten-file","Quản lý file","Đặt tên · định dạng · lưu trữ"],["VII","cuon-giay","Checklist","24 mục tự kiểm tra"],["VIII","loi-the","Quy tắc nội bộ","10 điều của ban"],["IX–X","member","Member mới","Hành trình & onboarding"]];
+const pos=ch.map((c,i)=>{const a=-Math.PI/2+i*2*Math.PI/ch.length;return [50+Math.cos(a)*38,50+Math.sin(a)*41]});
+$('#mmlist').innerHTML=ch.map((c,i)=>`<li style="left:${pos[i][0].toFixed(1)}%;top:${pos[i][1].toFixed(1)}%"><a href="#${c[1]}"><i>${c[0]}</i><b>${c[2]}</b><small>${c[3]}</small></a></li>`).join('');
+const mm=$('#mm'),g=$('#mmlines');
+const drawMM=()=>{if(innerWidth<=900)return;const mb=mm.getBoundingClientRect(),cx=mb.width/2,cy=mb.height/2;g.innerHTML=[...mm.querySelectorAll('li')].map(li=>{const r=li.getBoundingClientRect(),L=r.left-mb.left-8,T=r.top-mb.top-4,R=L+r.width+16,B=T+r.height+8,x=(L+R)/2,y=(T+B)/2;const dx=x-cx,dy=y-cy,d=Math.hypot(dx,dy);const tx=dx?(dx>0?L-cx:R-cx)/dx:-9,ty=dy?(dy>0?T-cy:B-cy)/dy:-9;const t=Math.max(0,Math.min(1,Math.max(tx,ty)));const ex=cx+dx*t,ey=cy+dy*t,sx=cx+dx/d*106,sy=cy+dy/d*106;const mx=(sx+ex)/2-dy*.1,my=(sy+ey)/2+dx*.1;return `<path d="M${sx} ${sy}Q${mx} ${my} ${ex} ${ey}"/><circle cx="${ex}" cy="${ey}" r="2.5" fill="#F6D889" stroke="none"/>`}).join('')};
+new ResizeObserver(drawMM).observe(mm)}
+
+/* I tree */
+{const ph=f=>`<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="30" fill="#292D91" stroke="#F6D889" stroke-opacity=".6"/>${f}</svg>`;
+$('#kids').innerHTML=[[ph('<path d="M40 10A30 30 0 0 1 40 70 18 30 0 0 0 40 10Z" fill="#F6D889"/>'),"Xây dựng hình ảnh nhận diện","Thống nhất <b>màu sắc, font, bố cục, phong cách hình ảnh</b> để OwnLight có dấu ấn riêng, dễ nhận diện."],[ph('<path d="M40 10A30 30 0 0 1 40 70Z" fill="#F6D889"/>'),"Truyền tải bằng hình ảnh","Chuyển hóa nội dung từ các ban thành hình ảnh <b>rõ ràng, dễ hiểu</b> và thu hút."],[ph('<path d="M40 10A30 30 0 0 1 40 70 18 30 0 0 1 40 10Z" fill="#F6D889"/>'),"Hỗ trợ truyền thông","Phối hợp các ban cho <b>truyền thông, tuyển thành viên, sự kiện</b>, nội bộ và chiến dịch."],[ph('<circle cx="40" cy="40" r="30" fill="#F6D889"/>'),"Đóng góp cho dự án","Ý tưởng và sản phẩm làm phong phú hình ảnh OwnLight — <b>chuyên nghiệp, sáng tạo</b>."]].map(k=>`<div class="kid">${k[0]}<h4>${k[1]}</h4><p>${k[2]}</p></div>`).join('')}
+
+/* II deck */
+{const deck=[["I","Social Media Design","gSun","Ấn phẩm đăng trên mạng xã hội",["Poster thông báo","Bài đăng truyền thông","Cover, banner","Bộ ảnh cho chiến dịch","Ấn phẩm giới thiệu hoạt động","Ấn phẩm tuyển thành viên","Sản phẩm tổng kết, recap","Sản phẩm tương tác cộng đồng"]],["II","Event Design","gStar","Sản phẩm cho sự kiện, hoạt động",["Poster sự kiện","Banner sự kiện","Backdrop / mô phỏng backdrop","Standee, ấn phẩm trực quan","Bộ nhận diện sự kiện","Sản phẩm trang trí, hỗ trợ"]],["III","Internal Design","gMoon","Sản phẩm phục vụ nội bộ",["Tài liệu trình bày","Booklet","Sản phẩm phục vụ training","Ấn phẩm tổng kết hoạt động","Sản phẩm hỗ trợ hoạt động ban","Yêu cầu từ Core / Co-founder"]],["IV","Visual Assets","gEye","Yếu tố đồ họa bổ trợ",["Icon","Sticker","Illustration","Texture","Background","Element trang trí","Đồ họa phụ trợ theo concept"]]];
+$('#deck').innerHTML=deck.map((d,i)=>`<div class="slot rv" style="transition-delay:${i*.12}s"><button class="tarot" type="button" aria-pressed="false" aria-label="${d[1]} — lật lá bài để xem danh sách"><div class="f"><span class="rn">${d[0]}</span><svg viewBox="-46 -46 92 92" aria-hidden="true"><use href="#${d[2]}"/></svg><div><div class="t">${d[1]}</div><div class="d">${d[3]}</div><div class="hint">chạm để lật ✧</div></div></div><div class="b"><h4>${d[1]}</h4><ul>${d[4].map(x=>`<li>${x}</li>`).join('')}</ul></div></button></div>`).join('');
+$('#deck').addEventListener('click',e=>{const t=e.target.closest('.tarot');if(!t)return;t.setAttribute('aria-pressed',t.classList.toggle('flip'))})}
+
+/* octagram */
+{const pts=[];for(let i=0;i<8;i++){const a=-Math.PI/2+i*Math.PI/4;pts.push([Math.cos(a)*200,Math.sin(a)*200])}
+let d='';for(let k=0;k<8;k++){const p=pts[(k*3)%8];d+=(k?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)}$('#octa').setAttribute('d',d+'Z');
+const qs=[["Message","Sản phẩm cần truyền tải điều gì?"],["Audience","Hướng đến đối tượng nào?"],["Mood","Cảm giác, ấn tượng cần tạo ra?"],["Visual direction","Hướng hình ảnh nào hợp nội dung?"],["Color palette","Bảng màu dựa trên yếu tố nào?"],["Typography","Font hợp tinh thần và dễ đọc?"],["Composition","Bố cục xây dựng thế nào?"],["Visual elements","Hình ảnh, texture, icon nào?"]];
+$('#ring').insertAdjacentHTML('beforeend',qs.map((q,i)=>{const a=-Math.PI/2+i*Math.PI/4;return `<div class="q" style="left:${(50+Math.cos(a)*41).toFixed(1)}%;top:${(50+Math.sin(a)*41).toFixed(1)}%"><b>${q[0]}</b>${q[1]}</div>`}).join(''))}
+
+/* III library */
+{const wfs=[["Center",'<circle cx="40" cy="44" r="15" fill="#292D91"/><rect x="24" y="68" width="32" height="5" fill="#a07c1f"/>'],["Asymmetric",'<rect x="10" y="12" width="38" height="52" fill="#7770C5"/><rect x="54" y="58" width="16" height="16" fill="#a07c1f"/>'],["Grid",[0,1].map(c=>[0,1,2].map(r=>`<rect x="${12+c*30}" y="${10+r*28}" width="26" height="24" fill="${(c+r)%2?'#A6A0DC':'#292D91'}"/>`).join('')).join('')],["Diagonal",'<path d="M0 84 L80 22 L80 42 L0 104Z" fill="#292D91"/><circle cx="60" cy="78" r="8" fill="#a07c1f"/>'],["Layered",'<rect x="10" y="12" width="42" height="48" fill="#A6A0DC"/><rect x="24" y="30" width="44" height="48" fill="#7770C5" opacity=".9"/><rect x="16" y="48" width="40" height="7" fill="#a07c1f"/>']];
+const sw=a=>`<span class="sw">${a.map(c=>`<i style="background:${c}"></i>`).join('')}</span>`;
+const pages=[
+["Bố cục","Layout & Composition",`<p class="intro">Bố cục là cách sắp xếp <b>text, hình ảnh, đồ họa, màu sắc và khoảng trống</b> — giúp người xem dễ tiếp nhận, thấy điểm nhấn và hiểu nội dung.</p><h4>Năm yếu tố cần chú ý</h4><ul><li><b>Alignment</b> — căn chỉnh có chủ đích, gọn gàng.</li><li><b>Balance</b> — không lệch, không quá nặng hay rối một vùng.</li><li><b>Proximity</b> — thành phần liên quan đặt gần nhau.</li><li><b>Whitespace</b> — khoảng trống giúp thông thoáng, dễ đọc.</li><li><b>Composition</b> — mọi yếu tố phục vụ mục đích sản phẩm.</li></ul>`,`<h4>Năm dạng bố cục thường gặp</h4><div class="wf">${wfs.map(w=>`<figure><svg viewBox="0 0 80 100"><rect x="1" y="1" width="78" height="98" fill="#fbf5e8" stroke="#c9a54a"/>${w[1]}</svg>${w[0]}</figure>`).join('')}</div><table class="ptab" style="margin-top:14px"><tr><td>Center</td><td>Sắp xếp quanh trung tâm</td></tr><tr><td>Asymmetrical</td><td>Bất đối xứng, linh hoạt, có điểm nhấn</td></tr><tr><td>Grid</td><td>Theo hệ thống lưới</td></tr><tr><td>Diagonal</td><td>Hướng chéo, tạo chuyển động</td></tr><tr><td>Layered</td><td>Nhiều lớp, tạo chiều sâu</td></tr></table><p class="note">Không có bố cục nào hợp với mọi sản phẩm — chọn theo nội dung, concept và mục đích.</p>`],
+["Typography","Nghệ thuật chữ",`<p class="intro">Typography là cách <b>chọn, sắp xếp và thể hiện chữ</b>. Nó quyết định khả năng đọc, đồng thời tạo phong cách, cảm xúc và nhận diện.</p><h4>Bốn nhóm font cơ bản</h4><table class="ptab"><thead><tr><th></th><th>Loại</th><th>Cảm giác · dùng cho</th></tr></thead><tbody><tr><td class="aa" style="font-family:'Cormorant Garamond',serif">Aa</td><td>Serif</td><td>Có chân · trang trọng, cổ điển, tinh tế</td></tr><tr><td class="aa" style="font-family:'Be Vietnam Pro';font-weight:600">Aa</td><td>Sans Serif</td><td>Không chân · hiện đại, gọn, dễ ứng dụng</td></tr><tr><td class="aa" style="font-family:'Great Vibes',cursive">Aa</td><td>Script</td><td>Viết tay · tạo điểm nhấn</td></tr><tr><td class="aa" style="font:700 26px 'Cormorant Garamond',serif;letter-spacing:.08em">AA</td><td>Display</td><td>Trang trí · tiêu đề, nội dung ngắn</td></tr></tbody></table>`,`<h4>Bảy nguyên tắc</h4><ul><li>Chọn font <b>hợp concept</b> và nội dung.</li><li>Hạn chế dùng quá nhiều font.</li><li>Hierarchy rõ giữa heading, subheading, body.</li><li>Chữ đủ <b>tương phản</b> với nền.</li><li>Line spacing, letter spacing, alignment hợp lý.</li><li>Tránh font khó đọc cho nội dung dài.</li><li>Kiểm tra chính tả, dấu câu.</li></ul><h4>Typography hierarchy</h4><div style="font:600 32px/1 'Cormorant Garamond',serif;color:#1d1f5c">Heading</div><div style="font-weight:600;color:#7770C5;font-size:18px">Subheading — chia nội dung</div><div style="font-size:15px;color:#33366f">Body text — nội dung chính, cần dễ đọc.</div><div style="font-size:12px;color:#77789a">Caption — chú thích, thông tin phụ</div><p class="note">Tạo hierarchy bằng kích thước, màu, độ đậm, kiểu font, vị trí và khoảng cách.</p>`],
+["Màu sắc","Color",`<p class="intro">Màu sắc tạo <b>cảm xúc, phong cách và nhận diện</b>. Dùng màu có chủ đích giúp truyền tải thông điệp tốt hơn.</p><h4>Bốn yếu tố cơ bản</h4><table class="ptab"><tr><td>Hue</td><td>Sắc màu</td></tr><tr><td>Saturation</td><td>Độ bão hòa</td></tr><tr><td>Value</td><td>Độ sáng của màu</td></tr><tr><td>Contrast</td><td>Tương phản giữa các màu</td></tr></table><h4>Sáu nguyên tắc</h4><ul><li>Bảng màu dựa trên <b>concept</b>.</li><li>Hạn chế nhiều màu không liên kết.</li><li>Đủ tương phản để text dễ đọc.</li><li>Dùng màu có chủ đích.</li><li>Nhất quán trong cùng chiến dịch.</li><li>Ưu tiên màu nhận diện OwnLight khi có yêu cầu.</li></ul>`,`<h4>So sánh bốn cách phối màu</h4><table class="ptab"><thead><tr><th>Cách phối</th><th>Nguyên lý</th><th>Ví dụ</th></tr></thead><tbody><tr><td>Monochromatic</td><td>Các sắc độ của một màu</td><td>${sw(['#171B69','#292D91','#5a5fc0','#A6A0DC'])}</td></tr><tr><td>Analogous</td><td>Các màu nằm gần nhau trên vòng màu</td><td>${sw(['#292D91','#7770C5','#a46fc4','#c77fae'])}</td></tr><tr><td>Complementary</td><td>Các màu đối diện trên vòng màu</td><td>${sw(['#292D91','#7770C5','#F6D889','#e0b04a'])}</td></tr><tr><td>Triadic</td><td>Ba màu cân bằng trên vòng màu</td><td>${sw(['#292D91','#c75a8a','#F6D889'])}</td></tr></tbody></table><p class="note">Bảng màu của chính cuốn sổ này là <b>complementary</b>: xanh tím huyền bí đối với vàng champagne.</p>`],
+["Phân cấp thị giác","Visual Hierarchy",`<p class="intro">Sắp xếp và nhấn mạnh để <b>dẫn mắt người xem</b> tới thông tin quan trọng theo một trình tự.</p><h4>Mục đích</h4><ul><li>Giúp người xem xác định nội dung chính.</li><li>Tạo điểm nhấn cho sản phẩm.</li><li>Hướng dẫn cách tiếp nhận thông tin.</li><li>Tăng tính rõ ràng, hiệu quả truyền tải.</li></ul><h4>Tám công cụ tạo phân cấp</h4><p>Kích thước · màu sắc · độ đậm · vị trí · khoảng cách · hình ảnh · hướng chuyển động · tương phản.</p>`,`<h4>Ví dụ: thứ tự đọc của một poster</h4><div class="poster"><span class="m" style="left:14px;top:38%">1</span><div style="font:600 32px/1 'Cormorant Garamond',serif;color:#F6D889">Training<br>Night</div><span class="m" style="right:14px;bottom:92px">2</span><div style="font:400 28px 'Great Vibes',cursive;color:#F5E9D0">Hand in hand</div><div style="font-size:12px;margin-top:6px;color:#cfcaf0">Buổi training đầu tiên của ban Design.</div><span class="m" style="right:14px;bottom:14px">3</span><div style="font-size:10.5px;color:#A6A0DC;margin-top:8px">OwnLight Design Team</div></div><p class="note">Mắt đi từ tiêu đề lớn (1) → dòng nhấn (2) → thông tin phụ (3). Tránh nhấn mạnh mọi thứ như nhau.</p>`],
+["Tương phản","Contrast",`<p class="intro">Contrast là <b>sự khác biệt giữa các yếu tố</b>, giúp tạo điểm nhấn và tăng khả năng nhận diện.</p><h4>Tạo tương phản bằng</h4><ul><li>Màu sắc và độ sáng</li><li>Kích thước</li><li>Font chữ</li><li>Hình dạng và texture</li><li>Vị trí</li></ul><p class="note">Dùng có chủ đích — quá nhiều khác biệt khiến tổng thể thiếu thống nhất.</p>`,`<h4>Ba cặp tương phản</h4><div class="pairs"><div><div class="bx" style="background:#171B69;box-shadow:none;color:#F6D889;font:600 34px 'Cormorant Garamond',serif">Aa</div>Độ sáng</div><div><div class="bx"><span style="font:700 60px/1 'Cormorant Garamond',serif;color:#1d1f5c">A</span><span style="font-size:14px">a</span></div>Kích thước</div><div><div class="bx"><span style="font:600 22px 'Be Vietnam Pro';color:#1d1f5c">Aa</span><span style="font:400 34px 'Great Vibes',cursive;color:#7770C5">Aa</span></div>Font chữ</div></div>`],
+["Tính nhất quán","Consistency",`<p class="intro">Consistency giúp các sản phẩm tạo thành <b>một hệ thống hình ảnh có liên kết</b>.</p><h4>Thể hiện qua</h4><ul><li>Bảng màu, typography</li><li>Bố cục</li><li>Phong cách hình ảnh</li><li>Yếu tố đồ họa</li><li>Cách trình bày nội dung</li><li>Bộ nhận diện của dự án</li></ul><p class="note">Nhất quán không có nghĩa là giống hệt nhau — vẫn sáng tạo, thử nghiệm, miễn hợp định hướng chung.</p>`,`<h4>Ví dụ: một chiến dịch, ba ấn phẩm</h4><div class="trio"><div><b>Tuyển thành viên</b><em>Join us</em></div><div style="background:#7770C5"><b>Lịch training</b><em>Night 01</em></div><div style="background:#171B69"><b>Recap sự kiện</b><em>Thank you</em></div></div><p class="note">Khác nội dung, nhưng cùng khung vòm, cùng font, cùng điểm nhấn vàng.</p>`],
+["Hình ảnh & tài nguyên","Image & Assets",`<p class="intro">Hình ảnh tốt phải <b>đẹp, đúng concept và được phép sử dụng</b>.</p><h4>Khi dùng hình ảnh, kiểm tra</h4><ul><li>Độ phân giải và chất lượng ảnh.</li><li>Mức độ phù hợp với concept.</li><li>Khả năng xử lý, tích hợp vào bố cục.</li><li>Tính nhất quán với hình ảnh khác.</li><li>Quyền sử dụng và nguồn.</li></ul>`,`<h4>Tài nguyên bên ngoài</h4><p>Tôn trọng <b>quyền sở hữu trí tuệ</b> và điều kiện sử dụng.</p><ul><li>Không sao chép nguyên bản thiết kế của người khác.</li><li>Không dùng khi chưa rõ điều kiện sử dụng.</li><li>Ưu tiên nguồn có quyền sử dụng rõ ràng.</li><li>Ghi nguồn khi cần hoặc theo yêu cầu.</li><li>Không dùng tài nguyên chưa được phép trong sản phẩm công bố.</li></ul>`]];
+const mk=$('#marks'),pl=$('#pl'),pr=$('#pr');
+mk.innerHTML=pages.map((p,i)=>`<button role="tab" type="button" aria-selected="${i==0}" data-i="${i}">${p[0]}</button>`).join('');
+const openP=(i,anim)=>{[...mk.children].forEach((b,j)=>b.setAttribute('aria-selected',i==j));const p=pages[i];pl.innerHTML=`<span class="eng">${p[1]}</span><h3>${p[0]}</h3>${p[2]}<span class="folio">${2*i+1}</span>`;pr.innerHTML=`${p[3]}<span class="folio">${2*i+2}</span>`;if(anim&&!reduce){pl.animate([{opacity:0},{opacity:1}],{duration:500});pr.animate([{opacity:0,transform:'rotateY(-10deg)'},{opacity:1,transform:'none'}],{duration:650,easing:'ease-out'})}};
+mk.addEventListener('click',e=>{const b=e.target.closest('button');if(b)openP(+b.dataset.i,1)});
+mk.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;const c=[...mk.children].findIndex(b=>b.getAttribute('aria-selected')=='true');const n=(c+(e.key=='ArrowRight'?1:-1)+7)%7;openP(n,1);mk.children[n].focus()});
+openP(0)}
+
+/* IV tools */
+{const gl=['<circle cx="24" cy="24" r="16"/><path d="M14 30c6-10 14-10 20 0"/><circle cx="24" cy="20" r="3" fill="#F6D889"/>','<path d="M24 6 42 24 24 42 6 24Z"/><path d="M24 14 34 24 24 34 14 24Z" fill="#F6D889" fill-opacity=".3"/>','<path d="M8 40 24 8 40 40"/><path d="M14 28h20"/><circle cx="24" cy="8" r="3" fill="#F6D889"/>'];
+const T=[["Canva","Sản phẩm truyền thông, poster, social media, booklet — và những sản phẩm <b>cần triển khai nhanh</b>.",["Text","Elements","Upload","Layers","Position","Transparency","Color","Export","Share"],"Lưu ý",["Không lạm dụng template; chỉnh theo brief.","Kiểm tra kích thước trước khi thiết kế.","Sắp xếp layer gọn gàng.","Kiểm tra sản phẩm trước khi xuất.","Đảm bảo quyền truy cập khi bàn giao."]],["Photoshop","<b>Xử lý hình ảnh</b>, compositing, chỉnh màu và thao tác đồ họa.",["Layer","Layer Mask","Blend Mode","Adjustment Layer","Selection","Pen Tool","Transform","Brush","Export"],"Cần làm quen",["Quản lý layer.","Dùng mask thay vì chỉnh sửa phá hủy.","Xử lý ảnh, điều chỉnh màu cơ bản.","Kết hợp nhiều hình ảnh.","Xuất file theo yêu cầu."]],["Illustrator","<b>Thiết kế vector</b>: logo, icon, typography, illustration, yếu tố đồ họa.",["Shape","Pen Tool","Selection","Pathfinder","Align","Typography","Stroke & Fill","Vector","Export"],"Cần làm quen",["Phân biệt vector và raster.","Tạo, chỉnh sửa hình dạng.","Sử dụng Pen Tool.","Quản lý màu, sắp xếp đối tượng.","Xuất file."]]];
+$('#tools').innerHTML=T.map((t,i)=>`<article class="tool"><div class="hd"><svg viewBox="0 0 48 48" fill="none" stroke="#F6D889" stroke-width="1.2" aria-hidden="true">${gl[i]}</svg><h3>${t[0]}</h3></div><div class="cell"><span class="lab">PHÙ HỢP VỚI</span>${t[1]}</div><div class="cell"><span class="lab">CHỨC NĂNG CƠ BẢN</span><div class="fn">${t[2].map(f=>`<span>${f}</span>`).join('')}</div></div><div class="cell"><span class="lab">${t[3].toUpperCase()}</span>${dots(t[4])}</div></article>`).join('');
+const sp=['#292D91','#7770C5','#1f2380','#5a55b0','#3a3fa8','#6c66bf'];
+$('#shelf').innerHTML=[["Pinterest","https://www.pinterest.com","Moodboard, palette, layout, texture, concept",250],["Behance","https://www.behance.net","Dự án hoàn chỉnh, branding, social media",280],["Dribbble","https://dribbble.com","Graphic, illustration, typography, icon",230],["Google Fonts","https://fonts.google.com","Tìm và chọn font chữ",260],["Unsplash","https://unsplash.com","Hình ảnh — kiểm tra điều kiện sử dụng",240],["Pexels","https://www.pexels.com","Ảnh và video — kiểm tra điều kiện sử dụng",270]].map((r,i)=>`<a href="${r[1]}" target="_blank" rel="noopener" style="background:linear-gradient(90deg,${sp[i]},${sp[i]}dd 70%,#0003);height:${r[3]}px;box-shadow:inset 0 2px 0 #f6d88966"><b>${r[0]}</b><span>${r[2]}</span><i>mở sách ↗</i></a>`).join('')}
+
+/* V flowchart */
+{const S=[["Tiếp nhận task","Receive",{"Việc cần làm":["Đọc kỹ brief.","Nắm: tên task, mục đích, nội dung, đối tượng, <b>kích thước, định dạng, deadline</b>, người phụ trách.","Nắm yêu cầu về concept, màu sắc, phong cách và tài nguyên có sẵn.","<b>Xác nhận</b> đã nhận task và deadline."],"Khi brief chưa rõ":["Chủ động hỏi Core hoặc người phụ trách.","Không tự suy đoán thông điệp, kích thước, deadline, hướng triển khai.","Task nhiều yêu cầu → trao đổi ngay từ đầu."]},""],
+["Research & Analysis","Gaze",{"Phân tích nội dung":["Thông điệp chính.","Thông tin quan trọng nhất và bổ trợ.","Đối tượng tiếp cận.","Cảm xúc, ấn tượng cần tạo ra."],"Tìm & tổng hợp reference":["Layout, typography, color palette.","Image style, texture, graphic elements, concept.","Tổng hợp thành <b>moodboard</b> có liên kết."]},"Không đưa reference lan man — mục tiêu là giúp người phụ trách hiểu hướng bạn đề xuất."],
+["Xây dựng concept","Dream",{"Xác định":["Ý tưởng chủ đạo.","Hướng hình ảnh, màu sắc, typography.","Bố cục và yếu tố đồ họa.","Cách truyền tải nội dung."],"Thống nhất trước khi làm tiếp":["Task có yêu cầu concept rõ.","Sản phẩm quan trọng.","Task cần nhiều người phối hợp."]},"Thống nhất concept sớm giúp hạn chế những chỉnh sửa lớn về sau."],
+["Triển khai design","Create",{"Trong lúc làm":["<b>Bám sát brief</b>, nội dung chính xác.","Bố cục hợp lý, màu phù hợp, chữ dễ đọc.","Kiểm tra sự thống nhất giữa các thành phần.","Chủ động cập nhật tiến độ khi phát sinh."],"Task nhiều sản phẩm":["Thống nhất trước bảng màu, font chữ.","Style hình ảnh, graphic elements.","Layout direction, yếu tố nhận diện."]},"Không tự ý thay đổi nội dung quan trọng đã thống nhất."],
+["Gửi draft & feedback","Share",{"Khi gửi draft":["Gửi <b>đúng nơi</b>, đúng phiên bản.","File/link truy cập được.","Nêu rõ tình trạng task và phần chưa xong."],"Có thể được feedback về":["Concept, bố cục, typography, màu.","Hình ảnh, nội dung, tính nhận diện.","Độ phù hợp brief, chất lượng, kỹ thuật."]},"Feedback không nhằm đánh giá cá nhân. Bạn có thể đề xuất phương án khác nếu có cơ sở, trên tinh thần xây dựng."],
+["Chỉnh sửa & hoàn thiện","Refine",{"Khi chỉnh sửa":["Đọc kỹ, <b>không bỏ sót</b> feedback.","Kiểm tra các phần liên quan.","Không ảnh hưởng nội dung đã thống nhất.","Cần thêm thời gian → báo sớm."],"Khi gửi lại":["Gửi đúng phiên bản.","Thông báo những gì đã sửa.","Tiếp tục nhận feedback nếu có."]},"Chưa được xác nhận final thì task chưa hoàn thành — quay lại bước 5 nếu cần."],
+["Final & bàn giao","Hand over",{"Kiểm tra trước khi giao":["Nội dung chính xác, không lỗi chính tả.","Không lỗi hình ảnh, layer, element; không thiếu thành phần.","Đúng kích thước, đúng định dạng.","File dùng được, link truy cập được."],"Bàn giao":["Lưu <b>đúng folder</b>, đặt tên rõ ràng.","Giao file final (và file gốc khi được yêu cầu).","Cấp quyền truy cập cho người phụ trách.","Thông báo đã bàn giao."]},""]];
+const nodes=$('#nodes'),pan=$('#panel'),flow=$('#flow');let cur=0;
+nodes.innerHTML=S.map((s,i)=>`<li><button class="node" role="tab" type="button" aria-selected="${i==0}" data-i="${i}"><span class="o">${i+1}</span><span class="nm">${s[0]}</span></button></li>`).join('');
+const warn='<svg viewBox="-12 -12 24 24"><use href="#spk" fill="#F6D889"/></svg>';
+const show=(i,anim)=>{cur=i;nodes.querySelectorAll('.node').forEach((b,j)=>b.setAttribute('aria-selected',i==j));const s=S[i];pan.innerHTML=`<div class="tt"><span>BƯỚC ${i+1} / 7</span><h3>${s[0]}</h3><em>${s[1]}</em><div class="nv"><button type="button" data-d="-1"${i==0?' disabled':''}>← Bước trước</button><button type="button" data-d="1"${i==6?' disabled':''}>Bước tiếp →</button></div></div><div class="cols">${Object.entries(s[2]).map(([h,l])=>`<div><h4>${h}</h4>${dots(l)}</div>`).join('')}${s[3]?`<div class="warn">${warn}<span>${s[3]}</span></div>`:''}</div>`;if(anim&&!reduce)pan.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'none'}],{duration:450})};
+nodes.addEventListener('click',e=>{const b=e.target.closest('.node');if(b)show(+b.dataset.i,1)});
+pan.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(b)show(Math.max(0,Math.min(6,cur+ +b.dataset.d)),1)});
+nodes.addEventListener('keydown',e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();const n=Math.max(0,Math.min(6,cur+(['ArrowRight','ArrowDown'].includes(e.key)?1:-1)));show(n,1);nodes.querySelectorAll('.node')[n].focus()});
+show(0);
+const drawFlow=()=>{if(innerWidth<=900)return;const fb=flow.getBoundingClientRect();const c=[...nodes.querySelectorAll('.o')].map(o=>{const r=o.getBoundingClientRect();return[r.left-fb.left+r.width/2,r.top-fb.top+r.height/2]});
+$('#fline').setAttribute('d',`M${c[0][0]} ${c[0][1]}H${c[6][0]}`);
+const a=c[5],b=c[4];$('#floop').setAttribute('d',`M${a[0]} ${a[1]-30}C${a[0]} ${a[1]-80},${b[0]} ${b[1]-80},${b[0]+4} ${b[1]-32}`);
+const ll=$('#loopl');ll.style.left=((a[0]+b[0])/2)+'px';ll.style.top=(a[1]-96)+'px';
+const p=c[0];$('#fbr').setAttribute('d',`M${p[0]} ${p[1]+70}V${p[1]+130}H${p[0]+30}`);const br=$('#branch');br.style.left=(p[0]+40)+'px';br.style.top=(p[1]+108)+'px'};
+new ResizeObserver(drawFlow).observe(flow);document.fonts&&document.fonts.ready.then(drawFlow)}
+
+/* VI */
+{const clean=v=>v.trim().replace(/\s+/g,'');const fit=el=>{el.style.width=Math.max(4,el.value.length+1.4)+'ch'};
+const up=()=>{$('#nOut').textContent=[clean($('#nTask').value)||'TenTask',clean($('#nName').value)||'TenMember',clean($('#nVer').value)||'Draft01'].join('_')};
+['#nTask','#nName','#nVer'].forEach(s=>{const el=$(s);fit(el);el.addEventListener('input',()=>{fit(el);up()})});up();
+$('#nCopy').addEventListener('click',async e=>{const sp=e.currentTarget.querySelector('span');try{await navigator.clipboard.writeText($('#nOut').textContent);sp.textContent='Đã sao chép ✧'}catch(_){sp.textContent='Hãy chọn & chép thủ công'}setTimeout(()=>sp.textContent='Sao chép tên',1800)});
+$('#seals').innerHTML=[["PNG","Ảnh; khi cần nền trong suốt"],["JPG","Ảnh thông thường"],["PDF","Booklet, tài liệu, giữ bố cục"],["PSD","File gốc Photoshop"],["AI","File gốc Illustrator"],["CANVA","Link thiết kế trực tuyến"]].map(s=>`<div class="seal"><div class="w">${s[0]}</div><b>${s[0]=='CANVA'?'Link Canva':'.'+s[0].toLowerCase()}</b><small>${s[1]}</small></div>`).join('')}
+
+/* checklists */
+{const star='<svg class="s" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.6 6.3 6.8.5-5.2 4.4 1.6 6.6L12 16.8l-5.8 3.5 1.6-6.6L2.6 9.3l6.8-.5z"/></svg>';
+const store={get(k){try{return JSON.parse(localStorage.getItem('olm-'+k)||'[]')}catch(_){return[]}},set(k,v){try{localStorage.setItem('olm-'+k,JSON.stringify(v))}catch(_){}}};
+const L={q:[["Nội dung",["Đúng nội dung được cung cấp","Không thiếu thông tin quan trọng","Không lỗi chính tả, dấu câu","Trình bày rõ, nhấn mạnh hợp lý"]],["Bố cục",["Bố cục hợp lý, có điểm nhấn","Các thành phần được căn chỉnh","Không rối mắt, khoảng trắng hợp lý","Các yếu tố có sự liên kết"]],["Typography",["Font phù hợp, không quá nhiều font","Phân cấp chữ rõ, text dễ đọc","Line & letter spacing hợp lý","Text không bị cắt hoặc lỗi"]],["Màu sắc",["Bảng màu hợp concept, thống nhất","Tương phản hợp lý, text dễ đọc","Không dùng màu thiếu chủ đích"]],["Hình ảnh & đồ họa",["Hình phù hợp, chất lượng tốt","Không vỡ, mờ ngoài chủ đích","Element hợp lý, không lỗi","Tài nguyên được dùng phù hợp"]],["Tổng thể",["Phù hợp brief và định hướng OwnLight","Concept triển khai nhất quán","Đã kiểm tra toàn bộ và file export","Đúng kích thước, định dạng","File lưu đúng folder"]]],
+o:[["",["Đọc tổng quan về ban Design","Đọc các đầu việc của ban","Đọc kiến thức thiết kế cơ bản","Đọc quy trình triển khai task","Đọc quy tắc nội bộ","Làm quen với Core và members","Làm quen kênh hoạt động và folder chung","Làm quen với các công cụ","Biết cách nhận task, gửi draft","Biết cách nhận feedback, bàn giao final"]]],
+f:[["",["Đã hiểu brief","Đã xác nhận deadline","Đã biết người phụ trách","Đã biết nơi gửi draft","Đã biết nơi lưu file","Đã xác định hướng triển khai","Đã biết cách trao đổi khi gặp vấn đề"]]]};
+const score=k=>{const all=$$(`input[data-k="${k}"]`),on=all.filter(x=>x.checked);if(k=='q'){$('#qN').textContent=`${on.length} / ${all.length}`;$('#mshadow').setAttribute('cx',(50+84*on.length/all.length).toFixed(1))}else $('#'+k+'N').textContent=`${on.length}/${all.length}`;store.set(k,on.map(x=>x.dataset.id))};
+const render=k=>{const sv=store.get(k);let n=0;$('#'+k+'c').innerHTML=L[k].map(([h,it])=>`<div>${h?`<h4>${h}</h4>`:''}${it.map(t=>{const id=k+(n++);return `<label><input type="checkbox" data-k="${k}" data-id="${id}"${sv.includes(id)?' checked':''}>${star}<span>${t}</span></label>`}).join('')}</div>`).join('');score(k)};
+Object.keys(L).forEach(render);
+document.addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.k)score(e.target.dataset.k)});
+$$('[data-reset]').forEach(b=>b.addEventListener('click',()=>{store.set(b.dataset.reset,[]);render(b.dataset.reset)}))}
+
+/* VIII accordion */
+{const A=[["Trách nhiệm","Với task, với thông tin và với hoạt động chung",`<div class="g3"><div><h4>Với task</h4>${dots(["Có trách nhiệm với task đã nhận.","Chủ động theo dõi tiến độ, đảm bảo chất lượng.","Hoàn thành <b>đúng deadline</b> đã thống nhất.","Chủ động trao đổi khi gặp khó khăn.","Không tự ý bỏ task mà không thông báo."])}</div><div><h4>Với thông tin</h4>${dots(["Theo dõi thông báo của ban.","Đọc kỹ brief, feedback.","Không bỏ qua thông báo quan trọng.","Chủ động hỏi khi chưa hiểu."])}</div><div><h4>Với hoạt động chung</h4><p>Tham gia họp, training, sharing theo yêu cầu.</p><p>Không thể tham gia → <b>báo trước</b> và tự cập nhật thông tin, công việc liên quan.</p></div></div>`],
+["Deadline","Báo sớm khi có nguy cơ trễ — đừng im lặng",`<p>Deadline được thống nhất dựa trên yêu cầu task, tình hình hoạt động và trao đổi giữa member với người phụ trách.</p><h4>Khi có nguy cơ trễ deadline</h4><ol class="steps5"><li>Thông báo sớm cho Core</li><li>Nêu rõ tình trạng task</li><li>Giải thích vấn đề</li><li>Đề xuất phương án</li><li>Thống nhất thời gian mới</li></ol><h4 style="margin-top:26px">Nên và không nên</h4><table class="dodont"><thead><tr><th>Nên</th><th>Không được khuyến khích</th></tr></thead><tbody><tr><td data-l="NÊN">Báo trước khi task có nguy cơ trễ</td><td data-l="KHÔNG NÊN">Im lặng khi task có nguy cơ trễ</td></tr><tr><td data-l="NÊN">Phản hồi ngay khi được hỏi tiến độ</td><td data-l="KHÔNG NÊN">Không phản hồi khi được hỏi tiến độ</td></tr><tr><td data-l="NÊN">Trao đổi để điều chỉnh hoặc bàn giao lại</td><td data-l="KHÔNG NÊN">Tự ý bỏ task, để quá hạn không báo</td></tr><tr><td data-l="NÊN">Điều chỉnh cách làm sau mỗi lần trễ</td><td data-l="KHÔNG NÊN">Liên tục trễ mà không trao đổi</td></tr></tbody></table>`],
+["Giao tiếp","Lịch sự, rõ ràng, đúng trọng tâm",`<div class="g3"><div><h4>Trong ban</h4>${dots(["Ngôn ngữ lịch sự, rõ ràng.","Tôn trọng members và Core.","Không công kích, xúc phạm, mỉa mai.","Không tranh cãi thiếu thiện chí."])}</div><div><h4>Khi trao đổi công việc</h4>${dots(["Đọc kỹ thông tin trước khi hỏi.","Trao đổi đúng trọng tâm.","Phản hồi khi được giao task.","Báo rõ tình trạng, gửi file/link đầy đủ.","Chủ động cập nhật tiến độ."])}</div><div><h4>Khi chưa hiểu yêu cầu</h4><p><b>Đặt câu hỏi không phải điều đáng ngại.</b></p><p>Hãy đọc thông tin đã có trước, rồi hỏi thật cụ thể để trao đổi hiệu quả hơn.</p></div></div>`],
+["Phối hợp","Tôn trọng và hỗ trợ lẫn nhau",dots(["Tôn trọng ý tưởng và đóng góp của người khác.","Chủ động trao đổi khi task liên quan nhiều người.","Không tự ý đổi nội dung, hướng triển khai đã thống nhất.","Không dùng sản phẩm của người khác khi chưa được phép.","Hỗ trợ nhau khi có khả năng; trao đổi thông tin rõ ràng."])],
+["Tiếp nhận feedback","Feedback là để sản phẩm tốt hơn",`<div class="g2"><div><h4>Thái độ</h4>${dots(["Tiếp nhận với thái độ <b>cầu thị</b>.","Đọc kỹ, hỏi nếu chưa rõ.","Không phản ứng tiêu cực hay công kích người góp ý.","Có thể đề xuất phương án khác nếu có cơ sở.","Tôn trọng quyết định cuối của người phụ trách."])}</div><div><h4>Khi bất đồng</h4><p>Có thể trao đổi, giải thích ý tưởng hoặc đề xuất phương án khác.</p><p>Hãy tập trung vào <b>sản phẩm, mục đích task và chuyên môn</b> — đừng biến bất đồng thiết kế thành vấn đề cá nhân.</p></div></div>`],
+["Tài nguyên & bản quyền","Tôn trọng quyền sở hữu trí tuệ",dots(["Không sao chép nguyên bản sản phẩm của người khác.","Không dùng tài nguyên không rõ quyền cho sản phẩm công bố.","Tôn trọng bản quyền hình ảnh, font chữ, tài nguyên đồ họa.","Không tự ý chia sẻ tài nguyên nội bộ.","Không dùng sản phẩm OwnLight cho mục đích khác khi chưa được phép."])],
+["Bảo mật","Giữ thông tin nội bộ trong nội bộ",`<p>Không tự ý:</p>${dots(["Công khai sản phẩm chưa được duyệt hoặc chưa công bố.","Chia sẻ tài liệu nội bộ ra bên ngoài.","Chia sẻ thông tin task, kế hoạch chưa công khai.","Chia sẻ thông tin cá nhân của members.","Dùng tài liệu nội bộ cho mục đích ngoài dự án."])}`],
+["Thái độ & hành vi","Nghiêm túc, tôn trọng, chủ động",dots(["Nghiêm túc và trách nhiệm khi tham gia hoạt động.","Tôn trọng mọi thành viên.","Không gây ảnh hưởng tiêu cực hay mâu thuẫn thiếu thiện chí.","Không bỏ task hay trách nhiệm đã nhận.","Chủ động trao đổi khi gặp vấn đề; tôn trọng quy định chung."])],
+["Khi gặp khó khăn","Bạn không cần tự giải quyết một mình",`<p>Brief khó hiểu, không biết triển khai, thiếu tài nguyên, lỗi công cụ, không kịp deadline, vướng phối hợp, bất đồng hướng thiết kế… — hãy làm theo năm bước:</p><ol class="steps5"><li>Xác định vấn đề</li><li>Trao đổi với Core / người phụ trách</li><li>Thảo luận phương án</li><li>Thống nhất hướng giải quyết</li><li>Tiếp tục & cập nhật tiến độ</li></ol><p style="margin-top:18px">Trao đổi <b>sớm</b> giúp cả ban tránh phát sinh không cần thiết và giữ tiến độ chung.</p>`],
+["Đánh giá hoạt động","Không chỉ kỹ năng — mà cả quá trình phát triển",`<div class="eval"><div><h5>Kết quả</h5><span>Mức độ hoàn thành task</span><span>Chất lượng sản phẩm</span><span>Khả năng đáp ứng brief</span></div><div><h5>Tinh thần</h5><span>Tinh thần trách nhiệm</span><span>Tuân thủ deadline</span><span>Mức độ chủ động</span></div><div><h5>Cộng tác</h5><span>Khả năng phối hợp</span><span>Thái độ với feedback</span><span>Tham gia hoạt động chung</span></div><div><h5>Phát triển</h5><span>Tinh thần học hỏi và cải thiện</span></div></div><p style="margin-top:16px">Đánh giá dựa trên <b>kỹ năng hiện tại, quá trình phát triển, thái độ và sự đóng góp</b> của bạn với ban.</p>`]];
+const RN=['I','II','III','IV','V','VI','VII','VIII','IX','X'];
+$('#acc').innerHTML=A.map((a,i)=>`<details${i==0?' open':''}><summary><span class="rn">${RN[i]}</span><span><h3>${a[0]}</h3><small>${a[1]}</small></span><span class="pl" aria-hidden="true"></span></summary><div class="bd">${a[2]}</div></details>`).join('')}
+
+watch();
+}
+</script>
+</body>
+</html>
